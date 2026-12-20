@@ -87,10 +87,10 @@ inline namespace impl
                                    m_tile_id = std::visit(
                                      [](auto &&value) -> int
                                      {
-                                          if constexpr (std::is_same_v<
-                                                          std::decay_t<
-                                                            decltype(value)>,
-                                                          int>)
+                                          if constexpr (
+                                            std::is_same_v<
+                                              std::decay_t<decltype(value)>,
+                                              int>)
                                           {
                                                return value;
                                           }
@@ -152,8 +152,8 @@ inline namespace impl
           void                  disable_debug_text();
           [[maybe_unused]] void enable_debug_text();
           void                  fit(
-                             const bool width,
-                             const bool height) const;
+            const bool width,
+            const bool height) const;
           glm::vec2 offset_mouse_pos() const;
 
           friend ImGuiViewPortPreview;
@@ -161,8 +161,8 @@ inline namespace impl
         private:
           static void set_preview_aspect_ratio(float) noexcept;
           glm::vec4   adjust_mouse_pos(
-              glm::vec2 topright,
-              glm::vec2 bottomleft) const;
+            glm::vec2 topright,
+            glm::vec2 bottomleft) const;
           [[maybe_unused]] glm::vec2 view_port_dims() const;
           glm::vec4                  view_port_mouse_pos() const;
           void                       fit_both() const;

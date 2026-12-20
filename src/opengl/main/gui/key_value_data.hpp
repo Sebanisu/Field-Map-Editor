@@ -334,8 +334,8 @@ struct key_value_data
       * @return Resolved string or empty.
       */
      [[nodiscard]] std::string        replace_tag(
-              std::string_view                              key,
-              const std::shared_ptr<const fme::Selections> &selections) const;
+       std::string_view                              key,
+       const std::shared_ptr<const fme::Selections> &selections) const;
 
      /**
       * @brief Attempts to resolve a tag from instance data or static fallbacks.

@@ -53,8 +53,8 @@ class [[nodiscard]] import
      [[nodiscard]] bool combo_tile_size() const;
      [[nodiscard]] bool checkbox_render_imported_image() const;
      void               generate_map_for_imported_image(
-                     const open_viii::graphics::background::Map::variant_tile &current_tile,
-                     bool                                                      changed) const;
+       const open_viii::graphics::background::Map::variant_tile &current_tile,
+       bool                                                      changed) const;
      void collapsing_header_generated_tiles() const;
      void update_scaled_up_render_texture() const;
      void update_imported_render_texture() const;

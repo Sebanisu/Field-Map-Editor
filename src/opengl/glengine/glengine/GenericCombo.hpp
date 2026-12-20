@@ -71,8 +71,9 @@ template<std::ranges::random_access_range dataT>
                }
                return current_c_str;
           }();
-          if (ImGui::BeginCombo(
-                "##Empty", current_string, ImGuiComboFlags_HeightLargest))
+          if (
+            ImGui::BeginCombo(
+              "##Empty", current_string, ImGuiComboFlags_HeightLargest))
           {
                const auto end = glengine::ScopeGuard{ &ImGui::EndCombo };
                for (int i{}; const auto &map : data)

@@ -185,15 +185,13 @@ struct [[nodiscard]] Shader
           {
                perform(glUniform1fv);
           }
-          else if constexpr (decay_same_as<
-                               std::ranges::range_value_t<T>,
-                               std::uint32_t>)
+          else if constexpr (
+            decay_same_as<std::ranges::range_value_t<T>, std::uint32_t>)
           {
                perform(glUniform1uiv);
           }
-          else if constexpr (decay_same_as<
-                               std::ranges::range_value_t<T>,
-                               std::int32_t>)
+          else if constexpr (
+            decay_same_as<std::ranges::range_value_t<T>, std::int32_t>)
           {
                perform(glUniform1iv);
           }

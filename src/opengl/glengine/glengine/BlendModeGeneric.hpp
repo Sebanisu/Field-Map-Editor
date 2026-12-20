@@ -78,10 +78,11 @@ class BlendModeGenerics
           bool changed = false;
           for (std::size_t i = 0U; i != std::ranges::size(labels); ++i)
           {
-               if (glengine::GenericCombo(
-                     labels[i].data(),
-                     m_selections[i],
-                     UsedSelectionsT::selection_strings))
+               if (
+                 glengine::GenericCombo(
+                   labels[i].data(),
+                   m_selections[i],
+                   UsedSelectionsT::selection_strings))
                {
                     changed = true;
                }

@@ -14,7 +14,7 @@ namespace glengine
 void                  BeginErrorCallBack();
 [[maybe_unused]] void EndErrorCallback();
 void                  GlClearError(
-                   const std::source_location location = std::source_location::current());
+  const std::source_location location = std::source_location::current());
 
 bool GlCheckError(
   const std::source_location location = std::source_location::current());

@@ -195,9 +195,10 @@ class Configuration
                     {
                          if (auto str = val.value<InputT>(); str.has_value())
                          {
-                              if constexpr (std::same_as<
-                                              std::remove_cvref_t<InputT>,
-                                              std::remove_cvref_t<OutputT>>)
+                              if constexpr (
+                                std::same_as<
+                                  std::remove_cvref_t<InputT>,
+                                  std::remove_cvref_t<OutputT>>)
                               {
                                    output.emplace_back(std::move(str.value()));
                               }

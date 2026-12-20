@@ -102,8 +102,9 @@ void test::TestBatchQuads::on_im_gui_update() const
      }
      {
           const auto pop = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "View Offset", &view_offset.x, -window_width, window_width))
+          if (
+            ImGui::SliderFloat2(
+              "View Offset", &view_offset.x, -window_width, window_width))
           {
                view_offset.y
                  = std::clamp(view_offset.y, -window_height, window_height);

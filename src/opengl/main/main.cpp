@@ -33,9 +33,9 @@ static void setWindowIcon(GLFWwindow *const window)
      GLFWimage             images[1];
 
      std::error_code       error_code = {};
-     std::filesystem::path path = std::filesystem::current_path(error_code)
-                                  / "res" / "temporary_icon_05.png";
-     const auto image = glengine::Image(path);
+     std::filesystem::path path  = std::filesystem::current_path(error_code)
+                                   / "res" / "temporary_icon_05.png";
+     const auto            image = glengine::Image(path);
      if (error_code)
      {
           spdlog::warn(
@@ -48,8 +48,9 @@ static void setWindowIcon(GLFWwindow *const window)
           return;
      }
      error_code.clear();
-     if (const bool exists = std::filesystem::exists(path, error_code);
-         !exists || error_code)
+     if (
+       const bool exists = std::filesystem::exists(path, error_code);
+       !exists || error_code)
      {
           spdlog::warn(
             "{}:{} - {}: {} path: \"{}\"",

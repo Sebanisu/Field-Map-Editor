@@ -70,8 +70,9 @@ Shader::ShaderProgramSource
                }
                else
                {
-                    if (std::string::size_type pos = line.find("#");
-                        pos != std::string::npos)
+                    if (
+                      std::string::size_type pos = line.find("#");
+                      pos != std::string::npos)
                     {
                          line.erase(0, pos);
                     }

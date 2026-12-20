@@ -1146,7 +1146,7 @@ void map_sprite::update_position(
                               glengine::BlendModeSettings::add_blend();
                          }
                          break;
-                         case open_viii::graphics::background::BlendModeT ::
+                         case open_viii::graphics::background::BlendModeT::
                            subtract:
                          {
                               // s_blends.set_subtract_blend();

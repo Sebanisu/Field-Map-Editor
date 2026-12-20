@@ -460,9 +460,9 @@ bool fme::custom_paths_window::combo_selected_pattern() const
      const auto pop_table = glengine::ScopeGuard{ &ImGui::EndTable };
      using namespace std::string_view_literals;
 
-     static const auto values  = load_pattern_selector_array();
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto  values  = load_pattern_selector_array();
+     static const auto  strings = values | std::views::transform(AsString{})
+                                  | std::ranges::to<std::vector>();
      const GenericCombo gcc
        = { ""sv, values, strings, selections->get<ConfigKey::CurrentPattern>(),
            generic_combo_settings{ .num_columns = 1 } };
@@ -493,8 +493,9 @@ void fme::custom_paths_window::save_pattern() const
        {
             if (!found && selections->get<ConfigKey::CurrentPattern>() == Key)
             {
-                 if (auto *const strptr = get_current_string_value_mutable();
-                     strptr)
+                 if (
+                   auto *const strptr = get_current_string_value_mutable();
+                   strptr)
                  {
                       notify(fme::PatternInfo<Key>::key);
                       *strptr = std::string{ m_input_pattern_string.data() };
@@ -529,10 +530,11 @@ bool fme::custom_paths_window::textbox_pattern() const
      format_imgui_text("{}", "Pattern: ");
      ImGui::TableNextColumn();
      const auto pop_table = glengine::ScopeGuard{ &ImGui::EndTable };
-     if (ImGui::InputText(
-           "##test input",
-           m_input_pattern_string.data(),
-           m_input_pattern_string.size()))
+     if (
+       ImGui::InputText(
+         "##test input",
+         m_input_pattern_string.data(),
+         m_input_pattern_string.size()))
      {
           save_pattern();
           return true;
@@ -618,10 +620,11 @@ bool fme::custom_paths_window::vector_pattern() const
                  selections->get<ConfigKey::CurrentPatternIndex>()
                  == static_cast<int>(index))
                {
-                    if (ImGui::InputText(
-                          "##test input",
-                          m_input_pattern_string.data(),
-                          m_input_pattern_string.size()))
+                    if (
+                      ImGui::InputText(
+                        "##test input",
+                        m_input_pattern_string.data(),
+                        m_input_pattern_string.size()))
                     {
                          save_pattern();
                          r_val = true;
@@ -645,8 +648,9 @@ bool fme::custom_paths_window::vector_pattern() const
           }
           ImGui::TableNextColumn();
           // Delete button
-          if (ImGui::Button(
-                fmt::format("{}##delete_{}", ICON_FA_TRASH, index).c_str()))
+          if (
+            ImGui::Button(
+              fmt::format("{}##delete_{}", ICON_FA_TRASH, index).c_str()))
           {
                delete_me = index;
           }
@@ -661,8 +665,9 @@ bool fme::custom_paths_window::vector_pattern() const
           {
                const auto pop_id = PushPopID();
                // Edit button
-               if (ImGui::Button(
-                     fmt::format("{}##edit_{}", ICON_FA_PEN, index).c_str()))
+               if (
+                 ImGui::Button(
+                   fmt::format("{}##edit_{}", ICON_FA_PEN, index).c_str()))
                {
                     selections->get<ConfigKey::CurrentPatternIndex>()
                       = static_cast<int>(index);
@@ -677,9 +682,9 @@ bool fme::custom_paths_window::vector_pattern() const
           }
           else
           {
-               if (ImGui::Button(
-                     fmt::format("{}##cancel_{}", ICON_FA_XMARK, index)
-                       .c_str()))
+               if (
+                 ImGui::Button(
+                   fmt::format("{}##cancel_{}", ICON_FA_XMARK, index).c_str()))
                {
                     selections->get<ConfigKey::CurrentPatternIndex>() = -1;
                     selections->update<ConfigKey::CurrentPatternIndex>();
@@ -694,8 +699,9 @@ bool fme::custom_paths_window::vector_pattern() const
           ImGui::SameLine();// Keep buttons on the same line
 
           // Copy button
-          if (ImGui::Button(
-                fmt::format("{}##copy_{}", ICON_FA_CLIPBOARD, index).c_str()))
+          if (
+            ImGui::Button(
+              fmt::format("{}##copy_{}", ICON_FA_CLIPBOARD, index).c_str()))
           {
                if (
                  selections->get<ConfigKey::CurrentPatternIndex>()
@@ -733,8 +739,9 @@ bool fme::custom_paths_window::vector_pattern() const
      const char *add        = "Add New Pattern";
      const auto  add_action = [&]()
      {
-          if (auto *const mut_vptr = get_current_string_vector_mutable();
-              mut_vptr)
+          if (
+            auto *const mut_vptr = get_current_string_vector_mutable();
+            mut_vptr)
           {
                mut_vptr->emplace_back();
                selections->get<ConfigKey::CurrentPatternIndex>()
@@ -761,8 +768,9 @@ bool fme::custom_paths_window::vector_pattern() const
 
      if (delete_me.has_value())
      {
-          if (auto *const mut_vptr = get_current_string_vector_mutable();
-              mut_vptr)
+          if (
+            auto *const mut_vptr = get_current_string_vector_mutable();
+            mut_vptr)
           {
                if (
                  selections->get<ConfigKey::CurrentPatternIndex>()
@@ -967,10 +975,11 @@ bool fme::custom_paths_window::child_keys() const
           ImGui::SameLine();
           return {};
      };
-     if (std::ranges::any_of(
-           std::array{ button_remove_last_key(), same_line(),
-                       button_add_seperator() },
-           std::identity{}))
+     if (
+       std::ranges::any_of(
+         std::array{ button_remove_last_key(), same_line(),
+                     button_add_seperator() },
+         std::identity{}))
      {
           override_changed = true;
      }
@@ -1166,9 +1175,10 @@ void fme::custom_paths_window::render() const
      {
           case VectorOrString::string:
           {
-               if (std::ranges::any_of(
-                     std::array{ combo_selected_pattern(), textbox_pattern() },
-                     std::identity{}))
+               if (
+                 std::ranges::any_of(
+                   std::array{ combo_selected_pattern(), textbox_pattern() },
+                   std::identity{}))
                {
                     override_changed = true;
                }
@@ -1176,9 +1186,10 @@ void fme::custom_paths_window::render() const
           }
           case VectorOrString::vector:
           {
-               if (std::ranges::any_of(
-                     std::array{ combo_selected_pattern(), vector_pattern() },
-                     std::identity{}))
+               if (
+                 std::ranges::any_of(
+                   std::array{ combo_selected_pattern(), vector_pattern() },
+                   std::identity{}))
                {
                     override_changed = true;
                }

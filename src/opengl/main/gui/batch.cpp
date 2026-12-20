@@ -107,9 +107,10 @@ void fme::batch::draw_window()
      }
      prev_disabled = disabled;
 
-     if (ImGui::Checkbox(
-           "Enable Delay",
-           &selections->get<ConfigKey::BatchUpdateDelayEnabled>()))
+     if (
+       ImGui::Checkbox(
+         "Enable Delay",
+         &selections->get<ConfigKey::BatchUpdateDelayEnabled>()))
      {
           spdlog::info(
             "Toggle Delay for Batch Operation: {}",
@@ -121,9 +122,10 @@ void fme::batch::draw_window()
          "Delay processing operations by: {:.2f} seconds",
          selections->get<ConfigKey::BatchUpdateDelay>()));
      ImGui::SameLine();
-     if (ImGui::Checkbox(
-           "Toggle Force Loading",
-           &selections->get<ConfigKey::BatchForceLoading>()))
+     if (
+       ImGui::Checkbox(
+         "Toggle Force Loading",
+         &selections->get<ConfigKey::BatchForceLoading>()))
      {
           spdlog::info(
             "Toggle Force Loading: {}",
@@ -135,10 +137,10 @@ void fme::batch::draw_window()
        "preempting asynchronous tasks to execute immediately, but this may "
        "disrupt operations on weaker hardware. Disabling it allows async "
        "operations to run normally, potentially improving performance.");
-     if (ImGui::SliderFloat(
-           "Delay Interval (seconds)",
-           &selections->get<ConfigKey::BatchUpdateDelay>(), 0.03F, 3.00F,
-           "%.2f"))
+     if (
+       ImGui::SliderFloat(
+         "Delay Interval (seconds)",
+         &selections->get<ConfigKey::BatchUpdateDelay>(), 0.03F, 3.00F, "%.2f"))
      {
           spdlog::info(
             "Interval Delay for Batch Operation changed: {:.2f}",
@@ -188,10 +190,11 @@ void fme::batch::draw_window()
      const auto archives_group = m_archives_group.lock();
      if (archives_group)
      {
-          if (draw_multi_column_list_box(
-                "Map List",
-                archives_group->mapdata(),
-                selections->get<ConfigKey::BatchMapListEnabled>()))
+          if (
+            draw_multi_column_list_box(
+              "Map List",
+              archives_group->mapdata(),
+              selections->get<ConfigKey::BatchMapListEnabled>()))
           {
                selections->update<ConfigKey::BatchMapListEnabled>();
           }
@@ -240,9 +243,10 @@ void fme::batch::draw_queue()
           spdlog::error("Failed to lock m_selections: shared_ptr is expired.");
           return;
      }
-     if (ImGui::Checkbox(
-           "##Enable Processing of Queued Batch Operations",
-           &selections->get<ConfigKey::BatchQueueEnabled>()))
+     if (
+       ImGui::Checkbox(
+         "##Enable Processing of Queued Batch Operations",
+         &selections->get<ConfigKey::BatchQueueEnabled>()))
      {
           selections->update<ConfigKey::BatchQueueEnabled>();
      }
@@ -283,9 +287,10 @@ void fme::batch::draw_queue()
      {
           tool_tip("Clear all queued batch operations.");
      }
-     if (ImGui::BeginTable(
-           "BatchQueueTable", 5,
-           ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_RowBg))
+     if (
+       ImGui::BeginTable(
+         "BatchQueueTable", 5,
+         ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_RowBg))
      {
           ImGui::TableSetupColumn("Enabled", ImGuiTableColumnFlags_WidthFixed);
           ImGui::TableSetupColumn("Name");
@@ -300,8 +305,9 @@ void fme::batch::draw_queue()
                const auto pop_id                = PushPopID();
                ImGui::TableNextRow();
                ImGui::TableNextColumn();
-               if (ImGui::Checkbox(
-                     fmt::format("##Enabled{}", index).c_str(), &enabled))
+               if (
+                 ImGui::Checkbox(
+                   fmt::format("##Enabled{}", index).c_str(), &enabled))
                {
                     selections->update<ConfigKey::BatchQueue>();
                }
@@ -411,8 +417,8 @@ void fme::batch::combo_input_type()
        = std::array{ input_types::mim, input_types::deswizzle,
                      input_types::swizzle, input_types::swizzle_as_one_image,
                      input_types::deswizzle_full_filename };
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto     strings = values | std::views::transform(AsString{})
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tooltips
        = std::array{ gui_labels::input_mim_tooltip,
                      gui_labels::input_deswizzle_tooltip,
@@ -438,10 +444,11 @@ static void render_output_example_table(
   const std::string &map_pattern,
   bool               show_map)
 {
-     if (ImGui::BeginTable(
-           table_id,
-           1,
-           ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame))
+     if (
+       ImGui::BeginTable(
+         table_id,
+         1,
+         ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame))
      {
           ImGui::TableNextRow();
           ImGui::TableNextColumn();
@@ -798,7 +805,7 @@ void fme::batch::combo_output_type()
                      output_types::csv };
      static const auto strings = values | std::views::transform(AsString{})
                                  | std::ranges::to<std::vector>();
-     const auto gcc = fme::GenericCombo(
+     const auto        gcc     = fme::GenericCombo(
        gui_labels::output_type,
        values,
        strings,
@@ -828,8 +835,8 @@ void fme::batch::browse_input_path()
      static constexpr auto values
        = std::array{ root_path_types::selected_path, root_path_types::ff8_path,
                      root_path_types::current_path };
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto     strings = values | std::views::transform(AsString{})
+                                     | std::ranges::to<std::vector>();
 
      static constexpr auto tooltips
        = std::array{ gui_labels::selected_path_tooltip,
@@ -854,9 +861,9 @@ void fme::batch::browse_input_path()
             selections->get<ConfigKey::BatchInputRootPathType>());
           std::string processed_string
             = key_value_data::static_replace_tags(selected_string, selections);
-          if (ImGui::Button(
-                gui_labels::explore.data(),
-                ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::explore.data(), ImVec2{ button_width, button_size }))
           {
                open_directory(processed_string);
           }
@@ -898,8 +905,8 @@ void fme::batch::browse_input_map_path()
      static constexpr auto values
        = std::array{ root_path_types::selected_path, root_path_types::ff8_path,
                      root_path_types::current_path };
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto     strings = values | std::views::transform(AsString{})
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tooltips
        = std::array{ gui_labels::selected_path_tooltip,
                      gui_labels::ff8_path_tooltip,
@@ -926,9 +933,9 @@ void fme::batch::browse_input_map_path()
             selections->get<ConfigKey::BatchInputMapRootPathType>());
           std::string processed_string
             = key_value_data::static_replace_tags(selected_string, selections);
-          if (ImGui::Button(
-                gui_labels::explore.data(),
-                ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::explore.data(), ImVec2{ button_width, button_size }))
           {
                open_directory(processed_string);
           }
@@ -965,8 +972,8 @@ void fme::batch::browse_output_path()
      static constexpr auto values
        = std::array{ root_path_types::selected_path, root_path_types::ff8_path,
                      root_path_types::current_path };
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto     strings = values | std::views::transform(AsString{})
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tooltips
        = std::array{ gui_labels::selected_path_tooltip,
                      gui_labels::ff8_path_tooltip,
@@ -993,9 +1000,9 @@ void fme::batch::browse_output_path()
             selections->get<ConfigKey::BatchOutputRootPathType>());
           std::string processed_string
             = key_value_data::static_replace_tags(selected_string, selections);
-          if (ImGui::Button(
-                gui_labels::explore.data(),
-                ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::explore.data(), ImVec2{ button_width, button_size }))
           {
                open_directory(processed_string);
           }
@@ -1081,9 +1088,10 @@ void fme::batch::checkmarks_save_masks()
      }
 
 
-     if (ImGui::Checkbox(
-           gui_labels::BatchGenerateColorfulMask.data(),
-           &selections->get<ConfigKey::BatchGenerateColorfulMask>()))
+     if (
+       ImGui::Checkbox(
+         gui_labels::BatchGenerateColorfulMask.data(),
+         &selections->get<ConfigKey::BatchGenerateColorfulMask>()))
      {
           spdlog::info(
             "batch_generate_colorful_mask: {}",
@@ -1097,9 +1105,10 @@ void fme::batch::checkmarks_save_masks()
 
      if (selections->get<ConfigKey::BatchGenerateColorfulMask>())
      {
-          if (ImGui::Checkbox(
-                gui_labels::BatchGenerateWhiteOnBlackMask.data(),
-                &selections->get<ConfigKey::BatchGenerateWhiteOnBlackMask>()))
+          if (
+            ImGui::Checkbox(
+              gui_labels::BatchGenerateWhiteOnBlackMask.data(),
+              &selections->get<ConfigKey::BatchGenerateWhiteOnBlackMask>()))
           {
                spdlog::info(
                  "batch_generate_white_on_black_mask: {}",
@@ -1115,9 +1124,10 @@ void fme::batch::checkmarks_save_masks()
      {
           constexpr static const bool is_true = false;
           ImGui::BeginDisabled(true);
-          if (ImGui::Checkbox(
-                gui_labels::BatchGenerateWhiteOnBlackMask.data(),
-                const_cast<bool *>(&is_true)))
+          if (
+            ImGui::Checkbox(
+              gui_labels::BatchGenerateWhiteOnBlackMask.data(),
+              const_cast<bool *>(&is_true)))
           {
           }
           ImGui::EndDisabled();
@@ -1138,7 +1148,7 @@ void fme::batch::combo_compact_type_ffnx()
                                { tool_tip(gui_labels::compact_tooltip); } };
      static constexpr auto values  = std::array{ compact_type::map_order_ffnx };
      static const auto     strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tool_tips
        = std::array{ gui_labels::compact_map_order_ffnx_tooltip };
      static auto filter = []()
@@ -1206,7 +1216,7 @@ void fme::batch::combo_flatten_type_bpp()
                                { tool_tip(gui_labels::flatten_tooltip); } };
      static constexpr auto values  = std::array{ flatten_type::bpp };
      static const auto     strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tool_tips
        = std::array{ gui_labels::flatten_bpp_tooltip };
 
@@ -1239,8 +1249,8 @@ void fme::batch::combo_flatten_type()
      static constexpr auto values
        = std::array{ flatten_type::bpp, flatten_type::palette,
                      flatten_type::both };
-     static const auto strings = values | std::views::transform(AsString{})
-                                 | std::ranges::to<std::vector>();
+     static const auto     strings = values | std::views::transform(AsString{})
+                                     | std::ranges::to<std::vector>();
      static constexpr auto tool_tips
        = std::array{ gui_labels::flatten_bpp_tooltip,
                      gui_labels::flatten_palette_tooltip,
@@ -1555,8 +1565,8 @@ bool fme::batch::browse_path(
                       ImGui::PopStyleColor(3);
                  }
             });
-          if (ImGui::InputText(
-                "##Empty", path_buffer.data(), path_buffer.size()))
+          if (
+            ImGui::InputText("##Empty", path_buffer.data(), path_buffer.size()))
           {
                // Check if the folder path exists when the text box changes
                const auto tmp = safedir(path_buffer.data());
@@ -1566,8 +1576,9 @@ bool fme::batch::browse_path(
           tool_tip(std::string_view{ path_buffer.begin(), path_buffer.end() });
      }
      ImGui::SameLine(0, spacing);
-     if (ImGui::Button(
-           gui_labels::browse.data(), ImVec2{ button_width, button_size }))
+     if (
+       ImGui::Button(
+         gui_labels::browse.data(), ImVec2{ button_width, button_size }))
      {
           // Trigger the chooseFolder function when the button is clicked
           // chooseFolder();
@@ -1581,8 +1592,9 @@ bool fme::batch::browse_path(
           }
      }
      ImGui::SameLine(0, spacing);
-     if (ImGui::Button(
-           gui_labels::explore.data(), ImVec2{ button_width, button_size }))
+     if (
+       ImGui::Button(
+         gui_labels::explore.data(), ImVec2{ button_width, button_size }))
      {
           open_directory(path_buffer.data());
      }
@@ -1956,8 +1968,8 @@ void fme::batch::generate_map_sprite()
      {
 
           const auto settings = fme::map_sprite_settings{
-               .draw_swizzle = selections->get<ConfigKey::BatchOutputType>()
-                               == output_types::swizzle,
+               .draw_swizzle   = selections->get<ConfigKey::BatchOutputType>()
+                                 == output_types::swizzle,
                .disable_blends = true,
                .require_coo    = true,
                .force_loading  = selections->get<ConfigKey::BatchForceLoading>()
@@ -1975,8 +1987,8 @@ void fme::batch::generate_map_sprite()
      else if (!m_coo.has_value() || m_coo.value() == open_viii::LangT::generic)
      {
           const auto settings = fme::map_sprite_settings{
-               .draw_swizzle = selections->get<ConfigKey::BatchOutputType>()
-                               == output_types::swizzle,
+               .draw_swizzle   = selections->get<ConfigKey::BatchOutputType>()
+                                 == output_types::swizzle,
                .disable_blends = true,
                .require_coo    = false,
                .force_loading  = selections->get<ConfigKey::BatchForceLoading>()
@@ -2295,8 +2307,9 @@ void fme::batch::choose_field_and_coo()
                const auto offset = std::ranges::distance(
                  std::ranges::begin(map_data), find_result);
 
-               if (selections->get<ConfigKey::BatchMapListEnabled>().at(
-                     static_cast<std::size_t>(offset)))
+               if (
+                 selections->get<ConfigKey::BatchMapListEnabled>().at(
+                   static_cast<std::size_t>(offset)))
                {
                     m_field
                       = std::make_shared<open_viii::archive::FIFLFS<false>>(

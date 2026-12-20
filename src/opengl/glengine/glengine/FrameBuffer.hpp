@@ -122,9 +122,9 @@ class FrameBuffer
      [[nodiscard]] int       &mutable_scale();
      void                     set_scale(int);
      [[nodiscard]] Pixel      read_pixel(
-            uint32_t attachment_index,
-            int      x,
-            int      y) const;
+       uint32_t attachment_index,
+       int      x,
+       int      y) const;
 
      void clear_non_standard_color_attachments() const
      {

@@ -547,8 +547,9 @@ void fme::draw_window::draw_map_grid_for_conflict_tiles(
                       const auto &working_tile = index_to_working_tile(index);
                       const std::uint8_t similar_count = [&]() -> std::uint8_t
                       {
-                           if (auto it = similar_counts.find(working_tile);
-                               it != similar_counts.end())
+                           if (
+                             auto it = similar_counts.find(working_tile);
+                             it != similar_counts.end())
                            {
                                 return it->second;
                            }
@@ -558,8 +559,9 @@ void fme::draw_window::draw_map_grid_for_conflict_tiles(
                         = std::cmp_greater(similar_count, 1);
                       const std::uint8_t animation_count = [&]() -> std::uint8_t
                       {
-                           if (auto it = animation_counts.find(working_tile);
-                               it != animation_counts.end())
+                           if (
+                             auto it = animation_counts.find(working_tile);
+                             it != animation_counts.end())
                            {
                                 return it->second;
                            }
@@ -1023,12 +1025,13 @@ void fme::draw_window::UseImGuizmo(
           return;// Or skip ImGuizmo interaction for this frame
      }
 
-     if (ImGuizmo::Manipulate(
-           glm::value_ptr(view),
-           glm::value_ptr(projection),
-           ImGuizmo::TRANSLATE_X | ImGuizmo::TRANSLATE_Y,
-           ImGuizmo::LOCAL,
-           glm::value_ptr(objectMatrix)))
+     if (
+       ImGuizmo::Manipulate(
+         glm::value_ptr(view),
+         glm::value_ptr(projection),
+         ImGuizmo::TRANSLATE_X | ImGuizmo::TRANSLATE_Y,
+         ImGuizmo::LOCAL,
+         glm::value_ptr(objectMatrix)))
      {
           const glm::vec3 newTilePosition = objectMatrix[3];
           const auto      relative_pos

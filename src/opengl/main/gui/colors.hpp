@@ -752,8 +752,6 @@ enum class BackgroundSettings : uint8_t
      // Pattern bit
      Checkerboard = Default,
      Solid        = 1 << 1,
-
-
 };
 
 

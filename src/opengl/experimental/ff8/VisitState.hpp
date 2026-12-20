@@ -13,5 +13,5 @@ enum class VisitState
      Undo,
      UndoAll,
 };
-}
+}// namespace ff_8
 #endif// FIELD_MAP_EDITOR_VISITSTATE_HPP

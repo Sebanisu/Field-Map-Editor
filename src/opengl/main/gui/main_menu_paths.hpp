@@ -64,12 +64,13 @@ struct main_menu_paths
                }
                std::invoke(open_browser);
           }();
-          if (ImGui::MenuItem(
-                gui_labels::explore.data(),
-                nullptr,
-                nullptr,
-                !std::ranges::empty(m_main_filter.get().value())
-                  && m_main_filter.get().enabled()))
+          if (
+            ImGui::MenuItem(
+              gui_labels::explore.data(),
+              nullptr,
+              nullptr,
+              !std::ranges::empty(m_main_filter.get().value())
+                && m_main_filter.get().enabled()))
           {
                open_directory(m_main_filter.get().value());
           }
@@ -133,11 +134,12 @@ struct main_menu_paths
                               ImGui::BeginDisabled(!enabled);
                               const auto pop_disabled
                                 = glengine::ScopeGuard{ &ImGui::EndDisabled };
-                              if (ImGui::MenuItem(
-                                    path.string().data(),
-                                    nullptr,
-                                    &is_checked,
-                                    true))
+                              if (
+                                ImGui::MenuItem(
+                                  path.string().data(),
+                                  nullptr,
+                                  &is_checked,
+                                  true))
                               {
                                    if (m_main_filter.get().value() != path)
                                    {
@@ -285,9 +287,10 @@ struct main_menu_paths
                {
                     spdlog::info("delete {}", delete_me);
                }
-               if (const auto found
-                   = handle_path_deletion(m_settings.user_paths, delete_me);
-                   found.has_value())
+               if (
+                 const auto found
+                 = handle_path_deletion(m_settings.user_paths, delete_me);
+                 found.has_value())
                {
                     std::invoke(generate);
                     // generate_deswizzle_map_paths();
@@ -386,8 +389,9 @@ struct main_menu_paths
                const auto  pop_id      = PushPopID();
                const float button_size = ImGui::GetFrameHeight();
                ImGui::SameLine();
-               if (ImGui::Button(
-                     ICON_FA_TRASH, ImVec2{ button_size, button_size }))
+               if (
+                 ImGui::Button(
+                   ICON_FA_TRASH, ImVec2{ button_size, button_size }))
                {
                     const auto &index = std::get<0>(*it);
 
@@ -405,8 +409,9 @@ struct main_menu_paths
      {
           const float button_size = ImGui::GetFrameHeight();
           const auto  _           = PushPopID();
-          if (ImGui::Button(
-                ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+          if (
+            ImGui::Button(
+              ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
           {
                open_directory(path);
           }

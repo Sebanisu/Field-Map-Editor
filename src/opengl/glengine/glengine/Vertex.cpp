@@ -58,7 +58,9 @@ std::vector<std::uint32_t> QuadIndices(std::size_t count)
             QuadIndicesInit,
             std::back_inserter(indices),
             [&i](std::uint32_t index)
-            { return static_cast<std::uint32_t>(index + i * VerticesPerQuad); });
+            {
+                 return static_cast<std::uint32_t>(index + i * VerticesPerQuad);
+            });
      }
      return indices;
 }

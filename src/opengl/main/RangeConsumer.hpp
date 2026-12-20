@@ -440,8 +440,9 @@ class [[nodiscard]] FutureConsumer
           consume_one(
             [&callback](auto &fut)
             {
-                 if constexpr (std::is_void_v<
-                                 decltype(std::declval<range_value_t>().get())>)
+                 if constexpr (
+                   std::is_void_v<
+                     decltype(std::declval<range_value_t>().get())>)
                  {
                       fut.get();
                       if constexpr (!std::is_same_v<Callback, std::nullptr_t>)

@@ -11,15 +11,16 @@ static constexpr auto ff8_directory_path_index
   = std::string_view{ "ff8_directory_path_index" };
 bool ff_8::Paths::on_im_gui_update() const
 {
-     if (glengine::GenericCombo(
-           "Path",
-           m_current,
-           m_paths
-             | std::ranges::views::transform(
-               [](auto &&value) -> decltype(auto)
-               {
-                    return value.template ref<std::string>();
-               }))// todo filter by if is directory check
+     if (
+       glengine::GenericCombo(
+         "Path",
+         m_current,
+         m_paths
+           | std::ranges::views::transform(
+             [](auto &&value) -> decltype(auto)
+             {
+                  return value.template ref<std::string>();
+             }))// todo filter by if is directory check
      )
      {
           auto config = Configuration{};

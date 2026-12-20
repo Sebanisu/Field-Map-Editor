@@ -84,34 +84,38 @@ void layer::Tests::main_menu() const
           {
                auto const menu_end
                  = glengine::ScopeGuard{ []() { ImGui::EndMenu(); } };
-               if (ImGui::MenuItem(
-                     "Undo", "CTRL+Z", false, GetMapHistory()->undo_enabled()))
+               if (
+                 ImGui::MenuItem(
+                   "Undo", "CTRL+Z", false, GetMapHistory()->undo_enabled()))
                {
                     (void)GetMapHistory()->undo();
                     GetWindow().trigger_refresh_image();
                }
-               if (ImGui::MenuItem(
-                     "Redo", "CTRL+Y", false, GetMapHistory()->redo_enabled()))
+               if (
+                 ImGui::MenuItem(
+                   "Redo", "CTRL+Y", false, GetMapHistory()->redo_enabled()))
                {
                     (void)GetMapHistory()->redo();
                     GetWindow().trigger_refresh_image();
                }
-               if (ImGui::MenuItem(
-                     fmt::format("Undo All ({})", GetMapHistory()->count())
-                       .c_str(),
-                     "SHIFT+CTRL+Z",
-                     false,
-                     GetMapHistory()->undo_enabled()))
+               if (
+                 ImGui::MenuItem(
+                   fmt::format("Undo All ({})", GetMapHistory()->count())
+                     .c_str(),
+                   "SHIFT+CTRL+Z",
+                   false,
+                   GetMapHistory()->undo_enabled()))
                {
                     GetMapHistory()->undo_all();
                     GetWindow().trigger_refresh_image();
                }
-               if (ImGui::MenuItem(
-                     fmt::format("Redo All ({})", GetMapHistory()->redo_count())
-                       .c_str(),
-                     "SHIFT+CTRL+Y",
-                     false,
-                     GetMapHistory()->redo_enabled()))
+               if (
+                 ImGui::MenuItem(
+                   fmt::format("Redo All ({})", GetMapHistory()->redo_count())
+                     .c_str(),
+                   "SHIFT+CTRL+Y",
+                   false,
+                   GetMapHistory()->redo_enabled()))
                {
                     GetMapHistory()->redo_all();
                     GetWindow().trigger_refresh_image();

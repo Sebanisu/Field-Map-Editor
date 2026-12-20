@@ -47,8 +47,9 @@ void test::TestTexture2D::on_im_gui_update() const
           const auto pop = glengine::ImGuiPushId();
           // glfwGetFramebufferSize(window, &window_width, &window_height);
 
-          if (ImGui::SliderFloat2(
-                "View Offset", &view_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "View Offset", &view_offset.x, -clamp_width, clamp_width))
           {
                view_offset.y
                  = std::clamp(view_offset.y, -clamp_height, clamp_height);
@@ -56,8 +57,9 @@ void test::TestTexture2D::on_im_gui_update() const
      }
      {
           const auto pop_2 = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "Model Offset 1", &model_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "Model Offset 1", &model_offset.x, -clamp_width, clamp_width))
           {
                model_offset.y
                  = std::clamp(model_offset.y, -clamp_height, clamp_height);
@@ -65,8 +67,9 @@ void test::TestTexture2D::on_im_gui_update() const
      }
      {
           const auto pop_3 = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "Model Offset 1", &model_2_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "Model Offset 1", &model_2_offset.x, -clamp_width, clamp_width))
           {
                model_2_offset.y
                  = std::clamp(model_2_offset.y, -clamp_height, clamp_height);

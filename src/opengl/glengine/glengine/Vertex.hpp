@@ -38,10 +38,9 @@ static_assert(
   std::movable<Vertex> && std::copyable<Vertex>
   && std::default_initializable<Vertex>);
 
-using Quad = std::array<Vertex, 4U>;
-inline constexpr std::size_t VerticesPerQuad =
-  std::tuple_size_v<Quad>;
-static constexpr auto QuadIndicesInit
+using Quad                                   = std::array<Vertex, 4U>;
+inline constexpr std::size_t VerticesPerQuad = std::tuple_size_v<Quad>;
+static constexpr auto        QuadIndicesInit
   = std::array<std::uint32_t, 6U>{ 0, 1, 2, 2, 3, 0 };
 
 
@@ -68,7 +67,9 @@ constexpr inline std::array<
             QuadIndicesInit,
             f,
             [&](std::uint32_t index)
-            { return static_cast<std::uint32_t>(index + i * VerticesPerQuad); });
+            {
+                 return static_cast<std::uint32_t>(index + i * VerticesPerQuad);
+            });
      }
      return indices;
 }

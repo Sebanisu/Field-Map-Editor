@@ -11,12 +11,13 @@ static constexpr auto upscale_paths_vector
   = std::string_view("upscale_paths_vector");
 bool ff_8::Upscales::on_im_gui_update() const
 {
-     if (glengine::GenericCombo(
-           "Swizzle Path", m_current,
-           m_paths
-             | std::ranges::views::transform(
-               [](auto &&value) -> decltype(auto)
-               { return value.template ref<std::string>(); })))
+     if (
+       glengine::GenericCombo(
+         "Swizzle Path", m_current,
+         m_paths
+           | std::ranges::views::transform(
+             [](auto &&value) -> decltype(auto)
+             { return value.template ref<std::string>(); })))
      {
           auto config = Configuration{};
           config->insert_or_assign(swizzle_paths_index, m_current);
