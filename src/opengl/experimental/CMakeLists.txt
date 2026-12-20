@@ -85,6 +85,12 @@ if(MSVC)
     PUBLIC "/MP"
   )
   # target_link_options(${PROJECT_NAME}_EXPERIMENTAL PRIVATE "/PROFILE")
+elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  find_package(TBB CONFIG REQUIRED)
+
+    target_link_libraries(${PROJECT_NAME}_EXPERIMENTAL
+        PRIVATE TBB::tbb
+    )
 endif()
 string(TOLOWER "${PROJECT_NAME}_EXPERIMENTAL" experimental_exec)
 set_target_properties(${PROJECT_NAME}_EXPERIMENTAL PROPERTIES
