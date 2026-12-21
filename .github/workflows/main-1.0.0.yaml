@@ -285,12 +285,25 @@ jobs:
       with:
         name: vcpkg-logs
         path: ${{ github.workspace }}/vcpkg/buildtrees/**/*.log
+    - name: List .dist before upload
+      if: success()
+      shell: pwsh
+      run: |
+        Write-Host "Workspace: ${{ github.workspace }}"
+        Write-Host "CWD: $(Get-Location)"
+        if (Test-Path ".dist") {
+          Get-ChildItem -Recurse ".dist" | Format-Table FullName, Length -AutoSize
+        } else {
+          Write-Host "WARNING: .dist does not exist"
+          Get-ChildItem -Force | Format-Table Name -AutoSize
+        }
     - name: Upload Windows zip
       if: success()
       uses: actions/upload-artifact@v4
       with:
         name: windows-zip
-        path: ".dist/*.zip"
+        # Prefer absolute path + directory upload; Windows globs with ".dist/*.zip" often fail
+        path: ${{ github.workspace }}/.dist/
         if-no-files-found: error
 
   # -------------------------------------------------------------------------
