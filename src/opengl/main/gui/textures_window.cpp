@@ -106,8 +106,8 @@ void fme::textures_window::render() const
           const auto pop_id = PushPopID();
           if (!std::ranges::empty(texture.path()))
           {
-               if (ImGui::BeginPopupContextItem(
-                     texture.path().string().c_str()))
+               if (
+                 ImGui::BeginPopupContextItem(texture.path().string().c_str()))
                {
                     if (ImGui::MenuItem(ICON_FA_FOLDER_OPEN "  Explore"))
                     {
@@ -304,8 +304,8 @@ int fme::textures_window::calc_column_count(float width) const
 {
      const ImVec2 region_size = ImGui::GetContentRegionAvail();
      const float  padding     = ImGui::GetStyle().FramePadding.x * 2.0f
-                           + ImGui::GetStyle().ItemSpacing.x;
-     const int count = static_cast<int>(region_size.x / (width + padding));
+                                + ImGui::GetStyle().ItemSpacing.x;
+     const int    count = static_cast<int>(region_size.x / (width + padding));
      return count > 0 ? count : 1;
 }
 

@@ -36,8 +36,8 @@ test::TestBatchRenderingTexture2D::TestBatchRenderingTexture2D()
                  + glengine::CreateQuad(
                    glm::vec3{ 4.F, 0.F, 0.F } + offset, colors[2], 3);
 
-     m_vertex_buffer           = glengine::VertexBuffer{ vertices };
-     const auto     quad_count = std::size(vertices) / glengine::VerticesPerQuad;
+     m_vertex_buffer       = glengine::VertexBuffer{ vertices };
+     const auto quad_count = std::size(vertices) / glengine::VerticesPerQuad;
      m_index_buffer
        = glengine::IndexBuffer{ glengine::QuadIndices(quad_count) };
 
@@ -78,8 +78,9 @@ void test::TestBatchRenderingTexture2D::on_im_gui_update() const
      }
      {
           const auto pop = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat3(
-                "View Offset", &view_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat3(
+              "View Offset", &view_offset.x, -clamp_width, clamp_width))
           {
                view_offset.y
                  = std::clamp(view_offset.y, -clamp_height, clamp_height);

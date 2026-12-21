@@ -163,8 +163,9 @@ class GenericComboWithFilter
      void renderCheckBox() const
      {
           const auto _ = PushPopID();
-          if (bool checked = filter_.get().enabled();
-              ImGui::Checkbox("", &checked))
+          if (
+            bool checked = filter_.get().enabled();
+            ImGui::Checkbox("", &checked))
           {
                checked ? filter_.get().enable() : filter_.get().disable();
                changed_ = true;
@@ -202,8 +203,9 @@ class GenericComboWithFilter
                return std::data(*getNext(strings_, current_idx_));
           }();
 
-          if (ImGui::BeginCombo(
-                "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
+          if (
+            ImGui::BeginCombo(
+              "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
           // The second parameter is the label previewed
           // before opening the combo.
           {
@@ -324,8 +326,9 @@ class GenericComboWithFilter
           ImGui::SameLine(0, spacing_);
           const float button_size = ImGui::GetFrameHeight();
           const auto  _           = PushPopID();
-          if (ImGui::Button(
-                ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+          if (
+            ImGui::Button(
+              ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
           {
                open_directory(*getNext(strings_, current_idx_));
           }
@@ -516,8 +519,9 @@ class GenericComboWithToggle
                return std::data(*getNext(strings_, current_idx_));
           }();
 
-          if (ImGui::BeginCombo(
-                "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
+          if (
+            ImGui::BeginCombo(
+              "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
           {
                ImGui::Columns(settings_.num_columns, "##columns", false);
                for (const auto &[index_raw, string] :
@@ -597,8 +601,9 @@ class GenericComboWithToggle
           ImGui::SameLine(0, spacing_);
           const float button_size = ImGui::GetFrameHeight();
           const auto  _           = PushPopID();
-          if (ImGui::Button(
-                ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+          if (
+            ImGui::Button(
+              ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
           {
                open_directory(*getNext(strings_, current_idx_));
           }
@@ -787,10 +792,11 @@ class GenericMenuWithMultiFilter
                                : "  ");// Keep spacing even if not selected
 
                     ImGui::SameLine();
-                    if (ImGui::Selectable(
-                          str.data(),
-                          selected,
-                          ImGuiSelectableFlags_DontClosePopups))
+                    if (
+                      ImGui::Selectable(
+                        str.data(),
+                        selected,
+                        ImGuiSelectableFlags_DontClosePopups))
                     {
                          if (selected)
                          {
@@ -949,8 +955,9 @@ class GenericComboWithMultiFilter
           const auto &filter_value = filter_.get().value();
           for (auto &&[value, enabled] : std::views::zip(values_, current_idx_))
           {
-               if (auto it = std::ranges::find(filter_value, value);
-                   it != filter_value.end())
+               if (
+                 auto it = std::ranges::find(filter_value, value);
+                 it != filter_value.end())
                {
                     enabled = true;
                }
@@ -973,8 +980,9 @@ class GenericComboWithMultiFilter
           }
           ImGui::BeginDisabled(disabled);
 
-          if (bool checked = filter_.get().enabled();
-              ImGui::Checkbox("", &checked))
+          if (
+            bool checked = filter_.get().enabled();
+            ImGui::Checkbox("", &checked))
           {
                checked ? filter_.get().enable() : filter_.get().disable();
                changed_ = true;
@@ -1023,10 +1031,11 @@ class GenericComboWithMultiFilter
           }();
 
 
-          if (ImGui::BeginCombo(
-                "##Empty",
-                std::ranges::data(current_item),
-                ImGuiComboFlags_HeightLarge))
+          if (
+            ImGui::BeginCombo(
+              "##Empty",
+              std::ranges::data(current_item),
+              ImGuiComboFlags_HeightLarge))
           // The second parameter is the label previewed
           // before opening the combo.
           {
@@ -1041,10 +1050,11 @@ class GenericComboWithMultiFilter
                          const auto pop_id = PushPopID();
                          const auto pop_column
                            = glengine::ScopeGuard{ &ImGui::NextColumn };
-                         if (ImGui::Selectable(
-                               c_str_value,
-                               is_selected,
-                               ImGuiSelectableFlags_DontClosePopups))
+                         if (
+                           ImGui::Selectable(
+                             c_str_value,
+                             is_selected,
+                             ImGuiSelectableFlags_DontClosePopups))
                          {
                               if (!is_selected)
                               {
@@ -1080,10 +1090,10 @@ class GenericComboWithMultiFilter
 
      void renderExploreButton() const
      {
-          if constexpr (std::same_as<
-                          std::filesystem::path,
-                          std::ranges::range_value_t<
-                            std::remove_cvref_t<decltype(values_)>>>)
+          if constexpr (
+            std::same_as<
+              std::filesystem::path, std::ranges::range_value_t<
+                                       std::remove_cvref_t<decltype(values_)>>>)
           {
                if (!settings_.show_explore_button)
                {
@@ -1094,8 +1104,9 @@ class GenericComboWithMultiFilter
                const float button_size = ImGui::GetFrameHeight();
                const auto  _           = PushPopID();
 
-               if (ImGui::Button(
-                     ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+               if (
+                 ImGui::Button(
+                   ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
                {
                     ImGui::OpenPopup("ExploreDirectoryPopup");
                }
@@ -1282,8 +1293,9 @@ class GenericComboWithFilterAndFixedToggles
 
      void renderCheckBox() const
      {
-          if (std::cmp_less_equal(
-                std::ranges::size(fixed_toggles_.get()), current_idx_))
+          if (
+            std::cmp_less_equal(
+              std::ranges::size(fixed_toggles_.get()), current_idx_))
           {
                return;
           }
@@ -1293,8 +1305,9 @@ class GenericComboWithFilterAndFixedToggles
           ImGui::BeginDisabled(
             !current_fixed_toggle && !filter_.get().enabled());
           const auto pop_disabled = glengine::ScopeGuard{ &ImGui::EndDisabled };
-          if (bool checked = filter_.get().enabled();
-              ImGui::Checkbox("", &checked))
+          if (
+            bool checked = filter_.get().enabled();
+            ImGui::Checkbox("", &checked))
           {
                checked ? filter_.get().enable() : filter_.get().disable();
                changed_ = true;
@@ -1335,8 +1348,9 @@ class GenericComboWithFilterAndFixedToggles
           }();
 
           // Begin combo box with preview of current item
-          if (ImGui::BeginCombo(
-                "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
+          if (
+            ImGui::BeginCombo(
+              "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
           {
                ImGui::Columns(settings_.num_columns, "##columns", false);
                for (const auto &[index_raw, string] :
@@ -1349,8 +1363,9 @@ class GenericComboWithFilterAndFixedToggles
                     const auto pop_column
                       = glengine::ScopeGuard{ &ImGui::NextColumn };
 
-                    if (std::cmp_less_equal(
-                          std::ranges::size(fixed_toggles_.get()), index))
+                    if (
+                      std::cmp_less_equal(
+                        std::ranges::size(fixed_toggles_.get()), index))
                     {
                          continue;
                     }
@@ -1364,8 +1379,8 @@ class GenericComboWithFilterAndFixedToggles
                     const auto pop_disabled
                       = glengine::ScopeGuard{ &ImGui::EndDisabled };
 
-                    if (ImGui::Selectable(
-                          std::ranges::data(string), is_selected))
+                    if (
+                      ImGui::Selectable(std::ranges::data(string), is_selected))
                     {
                          current_idx_ = index;
                          changed_     = true;
@@ -1422,8 +1437,9 @@ class GenericComboWithFilterAndFixedToggles
                {
                     for (auto i = current_idx_ - 1; i >= 0; --i)
                     {
-                         if (std::cmp_less_equal(
-                               std::ranges::size(fixed_toggles_.get()), i))
+                         if (
+                           std::cmp_less_equal(
+                             std::ranges::size(fixed_toggles_.get()), i))
                          {
                               continue;
                          }
@@ -1459,8 +1475,9 @@ class GenericComboWithFilterAndFixedToggles
                {
                     for (auto i = current_idx_ + 1; i < size_of_values(); ++i)
                     {
-                         if (std::cmp_less_equal(
-                               std::ranges::size(fixed_toggles_.get()), i))
+                         if (
+                           std::cmp_less_equal(
+                             std::ranges::size(fixed_toggles_.get()), i))
                          {
                               continue;
                          }
@@ -1491,8 +1508,9 @@ class GenericComboWithFilterAndFixedToggles
           ImGui::SameLine(0, spacing_);
           const float button_size = ImGui::GetFrameHeight();
           const auto  _           = PushPopID();
-          if (ImGui::Button(
-                ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+          if (
+            ImGui::Button(
+              ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
           {
                open_directory(*getNext(strings_, current_idx_));
           }
@@ -1717,8 +1735,9 @@ class GenericCombo
 
           ImGui::SetNextWindowSize(ImVec2(width, 0));
 
-          if (ImGui::BeginCombo(
-                "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
+          if (
+            ImGui::BeginCombo(
+              "##Empty", current_item_cstr, ImGuiComboFlags_HeightLarge))
           // The second parameter is the label previewed
           // before opening the combo.
           {
@@ -1841,8 +1860,9 @@ class GenericCombo
           ImGui::SameLine(0, spacing_);
           const float button_size = ImGui::GetFrameHeight();
           const auto  _           = PushPopID();
-          if (ImGui::Button(
-                ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
+          if (
+            ImGui::Button(
+              ICON_FA_FOLDER_OPEN, ImVec2{ button_size, button_size }))
           {
                open_directory(*getNext(strings_, current_idx_));
           }

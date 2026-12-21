@@ -131,7 +131,6 @@ enum class ConfigKey : std::uint32_t
      BatchUpdateDelayEnabled,
      //  All is used to map all values less than All.
      All,
-
 };
 
 template<ConfigKey Key>

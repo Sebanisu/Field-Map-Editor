@@ -125,13 +125,13 @@ constexpr inline bool remove_empty_values(R &...ranges)
 {
      const auto projection
        = [](const auto &values) -> const auto & { return std::get<0>(values); };
-     auto zip_view = std::ranges::views::zip(ranges...);
-     auto it       = std::ranges::remove_if(
-                 zip_view,
-                 [](const auto &val)
-                 {
-                      if constexpr (std::ranges::range<
-                                            std::remove_cvref_t<decltype(val)>>)
+     auto       zip_view = std::ranges::views::zip(ranges...);
+     auto       it       = std::ranges::remove_if(
+                             zip_view,
+                             [](const auto &val)
+                             {
+                      if constexpr (
+                        std::ranges::range<std::remove_cvref_t<decltype(val)>>)
                       {
                            return std::ranges::empty(val);
                       }
@@ -139,11 +139,11 @@ constexpr inline bool remove_empty_values(R &...ranges)
                       {
                            return false;
                       }
-                 },
-                 projection)
-                 .begin();
+                             },
+                             projection)
+                             .begin();
 
-     const auto offset = std::ranges::distance(zip_view.begin(), it);
+     const auto offset   = std::ranges::distance(zip_view.begin(), it);
      if (offset < std::ranges::distance(zip_view))
      {
           (ranges.erase(
@@ -161,15 +161,16 @@ inline bool remove_nonexistent_paths(
   const bool remove_on_error,
   R &...ranges)
 {
-     auto zip_view = std::ranges::views::zip(ranges...);
-     auto it       = std::ranges::remove_if(
-                 zip_view,
-                 [remove_on_error](const auto &group)
-                 {
+     auto       zip_view = std::ranges::views::zip(ranges...);
+     auto       it       = std::ranges::remove_if(
+                             zip_view,
+                             [remove_on_error](const auto &group)
+                             {
                       const auto &path = std::get<0>(group);
-                      if constexpr (std::same_as<
-                                            std::remove_cvref_t<decltype(path)>,
-                                            std::filesystem::path>)
+                      if constexpr (
+                        std::same_as<
+                          std::remove_cvref_t<decltype(path)>,
+                          std::filesystem::path>)
                       {
                            try
                            {
@@ -188,10 +189,10 @@ inline bool remove_nonexistent_paths(
                       {
                            return false;
                       }
-                 })
-                 .begin();
+                             })
+                             .begin();
 
-     const auto offset = std::ranges::distance(zip_view.begin(), it);
+     const auto offset   = std::ranges::distance(zip_view.begin(), it);
      if (offset < std::ranges::distance(zip_view))
      {
           (ranges.erase(

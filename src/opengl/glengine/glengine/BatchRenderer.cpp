@@ -117,8 +117,9 @@ void BatchRenderer::draw_quad(
   int               id,
   unsigned int      pupu_id) const
 {
-     if (const auto result = std::ranges::find(m_texture_slots, texture.id());
-         result != std::ranges::end(m_texture_slots))
+     if (
+       const auto result = std::ranges::find(m_texture_slots, texture.id());
+       result != std::ranges::end(m_texture_slots))
      {
           draw(CreateQuad(
             offset,
@@ -132,8 +133,8 @@ void BatchRenderer::draw_quad(
      }
      else
      {
-          if (std::cmp_equal(
-                std::ranges::size(m_texture_slots), m_max_textures))
+          if (
+            std::cmp_equal(std::ranges::size(m_texture_slots), m_max_textures))
           {
                // when we reach the max amount of unique textures we go ahead
                // and empty the queue and draw to the frame buffer.

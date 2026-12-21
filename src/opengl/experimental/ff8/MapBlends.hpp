@@ -17,14 +17,16 @@ class MapBlends
           if (ImGui::CollapsingHeader("Add Blend"))
           {
                const auto un_indent = glengine::ImGuiIndent();
-               if (ImGui::Checkbox(
-                     "Percent Blends (50%,25%)", &m_enable_percent_blend))
+               if (
+                 ImGui::Checkbox(
+                   "Percent Blends (50%,25%)", &m_enable_percent_blend))
                {
                     changed = true;
                }
                const auto pop = glengine::ImGuiPushId();
-               if (blend_combos(
-                     m_add_parameter_selections, m_add_equation_selections))
+               if (
+                 blend_combos(
+                   m_add_parameter_selections, m_add_equation_selections))
                {
                     changed = true;
                }
@@ -33,9 +35,10 @@ class MapBlends
           {
                const auto un_indent = glengine::ImGuiIndent();
                const auto pop       = glengine::ImGuiPushId();
-               if (blend_combos(
-                     m_subtract_parameter_selections,
-                     m_subtract_equation_selections))
+               if (
+                 blend_combos(
+                   m_subtract_parameter_selections,
+                   m_subtract_equation_selections))
                {
                     changed = true;
                }

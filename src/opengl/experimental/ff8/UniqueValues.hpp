@@ -90,9 +90,10 @@ class UniqueValues
           for (const auto i :
                std::views::iota(size_t{}, std::ranges::size(m_values)))
           {
-               if (const auto location
-                   = std::ranges::find(old.values(), m_values[i]);
-                   location != old.values().end())
+               if (
+                 const auto location
+                 = std::ranges::find(old.values(), m_values[i]);
+                 location != old.values().end())
                {
                     m_enable[i] = old.enable()[static_cast<size_t>(
                       std::distance(old.values().begin(), location))];

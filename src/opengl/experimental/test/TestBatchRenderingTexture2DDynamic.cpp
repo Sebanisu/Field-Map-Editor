@@ -75,8 +75,9 @@ void test::TestBatchRenderingTexture2DDynamic::on_im_gui_update() const
      }
      {
           const auto pop = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "View Offset", &view_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "View Offset", &view_offset.x, -clamp_width, clamp_width))
           {
                view_offset.y
                  = std::clamp(view_offset.y, -clamp_height, clamp_height);
@@ -84,8 +85,9 @@ void test::TestBatchRenderingTexture2DDynamic::on_im_gui_update() const
      }
      {
           const auto pop_2 = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "Model Offset 1", &model_offset_1.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "Model Offset 1", &model_offset_1.x, -clamp_width, clamp_width))
           {
                model_offset_1.y
                  = std::clamp(model_offset_1.y, -clamp_height, clamp_height);
@@ -93,8 +95,9 @@ void test::TestBatchRenderingTexture2DDynamic::on_im_gui_update() const
      }
      {
           const auto pop_3 = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "Model Offset 2", &model_offset_2.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "Model Offset 2", &model_offset_2.x, -clamp_width, clamp_width))
           {
                model_offset_2.y
                  = std::clamp(model_offset_2.y, -clamp_height, clamp_height);
@@ -102,8 +105,9 @@ void test::TestBatchRenderingTexture2DDynamic::on_im_gui_update() const
      }
      {
           const auto pop_4 = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "Model Offset 3", &model_offset_3.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "Model Offset 3", &model_offset_3.x, -clamp_width, clamp_width))
           {
                model_offset_3.y
                  = std::clamp(model_offset_3.y, -clamp_height, clamp_height);

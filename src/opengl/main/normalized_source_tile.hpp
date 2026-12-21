@@ -50,7 +50,7 @@ struct normalized_source_tile
                               .with_blend(tile.blend())
                               .with_depth(tile.depth())
                               .with_draw(tile.draw());
-          m_palette_id = m_palette_id.with_id(tile.palette_id());
+          m_palette_id    = m_palette_id.with_id(tile.palette_id());
           assert(
             std::cmp_less(
               tile.source_x(), (std::numeric_limits<std::uint8_t>::max)()));
@@ -80,7 +80,7 @@ struct normalized_source_tile
                               .with_blend(tile.blend())
                               .with_depth(tile.depth())
                               .with_draw(tile.draw());
-          m_palette_id = m_palette_id.with_id(tile.palette_id());
+          m_palette_id    = m_palette_id.with_id(tile.palette_id());
           assert(
             std::cmp_less(
               tile.source_x(), (std::numeric_limits<std::uint8_t>::max)()));
@@ -260,23 +260,19 @@ struct normalized_source_animated_tile
 
      /// @brief Default copy constructor.
      constexpr normalized_source_animated_tile(
-       const normalized_source_animated_tile &)
-       = default;
+       const normalized_source_animated_tile &) = default;
 
      /// @brief Default copy assignment operator.
      constexpr normalized_source_animated_tile &
-       operator=(const normalized_source_animated_tile &)
-       = default;
+       operator=(const normalized_source_animated_tile &) = default;
 
      /// @brief Default move constructor.
      constexpr normalized_source_animated_tile(
-       normalized_source_animated_tile &&) noexcept
-       = default;
+       normalized_source_animated_tile &&) noexcept = default;
 
      /// @brief Default move assignment operator.
      constexpr normalized_source_animated_tile &
-       operator=(normalized_source_animated_tile &&) noexcept
-       = default;
+       operator=(normalized_source_animated_tile &&) noexcept = default;
 };
 }// namespace open_viii::graphics::background
 #endif /* CC1E517B_6340_4FF2_B4A0_BE029215A6E6 */

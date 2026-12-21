@@ -130,6 +130,11 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   target_compile_options(
     ${PROJECT_NAME}_MAIN PUBLIC "-fconcepts-diagnostics-depth=2"
   )# PUBLIC "-fno-char8_t"
+  find_package(TBB CONFIG REQUIRED)
+
+  target_link_libraries(${PROJECT_NAME}_MAIN
+        PRIVATE TBB::tbb
+  )
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
   target_compile_options(
     ${PROJECT_NAME}_MAIN

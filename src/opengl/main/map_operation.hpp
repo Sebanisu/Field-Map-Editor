@@ -229,18 +229,19 @@ template<std::ranges::range tilesT>
                 if (std::cmp_equal(tile.texture_id(), texture_page))
                 {
                      static constexpr int max_texture_page_dim = 256;
-                     if (find_intersecting_in_bounds(
-                           pixel_pos.x % max_texture_page_dim,
-                           tile.source_x(),
-                           tile.source_x()
-                             + static_cast<int>(ff_8::map_group::TILE_SIZE)))
+                     if (
+                       find_intersecting_in_bounds(
+                         pixel_pos.x % max_texture_page_dim,
+                         tile.source_x(),
+                         tile.source_x()
+                           + static_cast<int>(ff_8::map_group::TILE_SIZE)))
                      {
-                          if (find_intersecting_in_bounds(
-                                pixel_pos.y % max_texture_page_dim,
-                                tile.source_y(),
-                                tile.source_y()
-                                  + static_cast<int>(
-                                    ff_8::map_group::TILE_SIZE)))
+                          if (
+                            find_intersecting_in_bounds(
+                              pixel_pos.y % max_texture_page_dim,
+                              tile.source_y(),
+                              tile.source_y()
+                                + static_cast<int>(ff_8::map_group::TILE_SIZE)))
                           {
                                return true;
                           }
@@ -307,16 +308,18 @@ template<std::ranges::range tilesT>
                 {
                      return false;
                 }
-                if (find_intersecting_in_bounds(
-                      pixel_pos.x,
-                      tile.x(),
-                      tile.x() + static_cast<int>(ff_8::map_group::TILE_SIZE)))
+                if (
+                  find_intersecting_in_bounds(
+                    pixel_pos.x,
+                    tile.x(),
+                    tile.x() + static_cast<int>(ff_8::map_group::TILE_SIZE)))
                 {
-                     if (find_intersecting_in_bounds(
-                           pixel_pos.y,
-                           tile.y(),
-                           tile.y()
-                             + static_cast<int>(ff_8::map_group::TILE_SIZE)))
+                     if (
+                       find_intersecting_in_bounds(
+                         pixel_pos.y,
+                         tile.y(),
+                         tile.y()
+                           + static_cast<int>(ff_8::map_group::TILE_SIZE)))
                      {
                           return true;
                      }

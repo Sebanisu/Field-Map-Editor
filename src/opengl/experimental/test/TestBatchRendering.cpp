@@ -17,8 +17,9 @@ void test::TestBatchRendering::on_im_gui_update() const
      const float     clamp_height = window_height / 2.F - 1.F;
      {
           const auto pop = glengine::ImGuiPushId();
-          if (ImGui::SliderFloat2(
-                "View Offset", &view_offset.x, -clamp_width, clamp_width))
+          if (
+            ImGui::SliderFloat2(
+              "View Offset", &view_offset.x, -clamp_width, clamp_width))
           {
                view_offset.y
                  = std::clamp(view_offset.y, -clamp_height, clamp_height);
@@ -69,7 +70,7 @@ test::TestBatchRendering::TestBatchRendering()
   : m_shader(
       std::filesystem::current_path() / "res" / "shader" / "basic2.shader")
 {
-     constexpr auto colors        = std::array{ glm::vec4{ 1.F, 0.F, 0.F, 1.F },
+     constexpr auto colors = std::array{ glm::vec4{ 1.F, 0.F, 0.F, 1.F },
                                          glm::vec4{ 0.F, 1.F, 0.F, 1.F },
                                          glm::vec4{ 0.F, 0.F, 1.F, 1.F } };
      constexpr auto vertices_init = std::array{

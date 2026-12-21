@@ -79,10 +79,10 @@ glengine::DelayedTextures<35U>
 {
      glengine::DelayedTextures<35U> rdt{};
      rdt.futures.reserve(35U);
-     auto bpps = std::views::iota(std::uint32_t{ 0 }, std::uint32_t{ 2 })
-                 | std::views::transform(
-                   [](const std::uint32_t i)
-                   {
+     auto bpps     = std::views::iota(std::uint32_t{ 0 }, std::uint32_t{ 2 })
+                     | std::views::transform(
+                       [](const std::uint32_t i)
+                       {
                         using namespace open_viii::graphics::literals;
                         switch (1U << (i + 2U))
                         {
@@ -96,7 +96,7 @@ glengine::DelayedTextures<35U>
                              case open_viii::graphics::BPPT::BPP24:
                                   return 24_bpp;
                         }
-                   });
+                       });
      auto palettes = std::views::iota(std::uint8_t{}, std::uint8_t{ 16 });
      auto process
        = [](

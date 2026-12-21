@@ -91,8 +91,9 @@ bool collapsing_tile_info(
                         auto split_kv = [](std::string_view line)
                           -> std::pair<std::string_view, std::string_view>
                         {
-                             if (auto pos = line.find(':');
-                                 pos != std::string_view::npos)
+                             if (
+                               auto pos = line.find(':');
+                               pos != std::string_view::npos)
                              {
                                   return { line.substr(0, pos),
                                            line.substr(pos + 1) };

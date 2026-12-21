@@ -37,9 +37,9 @@ class BatchRenderer
      [[nodiscard]] static std::uint32_t         max_texture_image_units();
      void                                       clear() const;
      void                                       draw_quad(
-                                             const Texture &texture,
-                                             glm::vec3      offset,
-                                             glm::vec2      size = glm::vec2{ 1.F }) const;
+       const Texture &texture,
+       glm::vec3      offset,
+       glm::vec2      size = glm::vec2{ 1.F }) const;
      void draw_quad(
        const SubTexture &texture,
        glm::vec3         offset,

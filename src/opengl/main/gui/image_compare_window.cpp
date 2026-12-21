@@ -285,15 +285,16 @@ void ImageCompareWindow::render()
           }
 
           ImGui::SameLine(0, spacing);
-          if (ImGui::Button(
-                gui_labels::browse.data(), ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::browse.data(), ImVec2{ button_width, button_size }))
           {
                button_input_browse();
           }
           ImGui::SameLine(0, spacing);
-          if (ImGui::Button(
-                gui_labels::explore.data(),
-                ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::explore.data(), ImVec2{ button_width, button_size }))
           {
                open_directory(m_path1.data());
           }
@@ -342,15 +343,16 @@ void ImageCompareWindow::render()
           }
 
           ImGui::SameLine(0, spacing);
-          if (ImGui::Button(
-                gui_labels::browse.data(), ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::browse.data(), ImVec2{ button_width, button_size }))
           {
                button_output_browse();
           }
           ImGui::SameLine(0, spacing);
-          if (ImGui::Button(
-                gui_labels::explore.data(),
-                ImVec2{ button_width, button_size }))
+          if (
+            ImGui::Button(
+              gui_labels::explore.data(), ImVec2{ button_width, button_size }))
           {
                open_directory(m_path2.data());
           }
@@ -833,8 +835,7 @@ ImageCompareWindow::DiffResult ImageCompareWindow::CompareImage(
      DiffResult result{ .path1 = std::move(fileA), .path2 = std::move(fileB) };
      auto
        &[path1, path2, total_pixels1, total_pixels2, differing_pixels,
-         difference_percentage]
-       = result;
+         difference_percentage] = result;
      int width1 = 0, height1 = 0, channels1 = 0;
      int width2 = 0, height2 = 0, channels2 = 0;
 

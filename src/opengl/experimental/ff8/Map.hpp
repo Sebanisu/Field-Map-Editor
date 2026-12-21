@@ -951,7 +951,7 @@ class Map
                               s_blends.set_add_blend();
                          }
                          break;
-                         case open_viii::graphics::background::BlendModeT ::
+                         case open_viii::graphics::background::BlendModeT::
                            subtract:
                          {
                               s_blends.set_subtract_blend();

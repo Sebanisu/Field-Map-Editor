@@ -121,10 +121,11 @@ void fme::history_window::draw_table() const
                         ImGuiCol_HeaderHovered, colors::TableDarkGrayHovered);
                       ImGui::PushStyleColor(
                         ImGuiCol_HeaderActive, colors::TableDarkGrayActive);
-                      if (ImGui::Selectable(
-                            "##undo_history",
-                            false,
-                            ImGuiSelectableFlags_SpanAllColumns))
+                      if (
+                        ImGui::Selectable(
+                          "##undo_history",
+                          false,
+                          ImGuiSelectableFlags_SpanAllColumns))
                       {
                            spdlog::info("Clicked on Index: {}", index);
                            clicked_index = index;
@@ -212,10 +213,11 @@ void fme::history_window::draw_table() const
                         ImGuiCol_HeaderHovered, colors::TableDarkRedHovered);
                       ImGui::PushStyleColor(
                         ImGuiCol_HeaderActive, colors::TableDarkRedActive);
-                      if (ImGui::Selectable(
-                            "##redo history",
-                            false,
-                            ImGuiSelectableFlags_SpanAllColumns))
+                      if (
+                        ImGui::Selectable(
+                          "##redo history",
+                          false,
+                          ImGuiSelectableFlags_SpanAllColumns))
                       {
                            spdlog::info("Clicked on Index: {}", index);
                            clicked_index = index;
