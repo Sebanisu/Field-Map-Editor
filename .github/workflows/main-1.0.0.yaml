@@ -302,8 +302,8 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: windows-zip
-        # Prefer absolute path + directory upload; Windows globs with ".dist/*.zip" often fail
-        path: ${{ github.workspace }}/.dist/
+        path: ${{ github.workspace }}/.dist/*.zip
+        include-hidden-files: true
         if-no-files-found: error
 
   # -------------------------------------------------------------------------
@@ -351,6 +351,8 @@ jobs:
         path: |
           .dist/*.zip
           .dist/*.AppImage
+        include-hidden-files: true
+        if-no-files-found: error
 
     - name: Delete existing canary tag if it exists
       if: env._IS_GITHUB_RELEASE == 'true' && env._IS_BUILD_CANARY == 'true'
