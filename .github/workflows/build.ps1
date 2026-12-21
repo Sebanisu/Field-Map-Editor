@@ -117,5 +117,18 @@ cmake --preset "${env:_RELEASE_CONFIGURATION_PRESET}"
 cmake --build --preset "${env:_RELEASE_CONFIGURATION_PRESET}" --verbose
 
 # Start the packaging
+Write-Host "Working directory: $(Get-Location)"
+Write-Host "Release path: $releasePath"
+Write-Host "Configuration: $env:_RELEASE_CONFIGURATION_RAW"
+
+Write-Host "Build output:"
+Get-ChildItem ".\$releasePath\bin" -Recurse |
+    Select-Object FullName
+
+New-Item -ItemType Directory -Force -Path ".\.dist" | Out-Null
+
 7z a ".\.dist\${env:_RELEASE_NAME}-${env:_RELEASE_VERSION}.zip" ".\$releasePath\bin\${env:_RELEASE_CONFIGURATION_RAW}\*"
 
+if (-not (Test-Path ".\.dist\${env:_RELEASE_NAME}-${env:_RELEASE_VERSION}.zip")) {
+    throw "Windows ZIP packaging failed!"
+}
