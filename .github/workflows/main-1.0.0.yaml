@@ -98,9 +98,15 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
           libxinerama-dev libxcursor-dev libtbb-dev mono-complete \
-          g++-14 clang-19 clang-tools-19
+          g++-14 libstdc++-14-dev clang-19 clang-tools-19
 
     - run: ./vcpkg/bootstrap-vcpkg.sh
+
+    - name: Check Clang standard library
+      run: |
+        clang++-19 -v -E -x c++ /dev/null
+        printf '#include <cstddef>\n#include <concepts>\n' | \
+          clang++-19 -std=c++20 -x c++ -fsyntax-only -
 
     - uses: actions/cache/restore@v4   # read only
       with:
