@@ -115,7 +115,7 @@ jobs:
         -DCMAKE_CXX_COMPILER=clang++-19
 
     - name: Build (keep going after errors)
-      run: cmake --build --preset Release-linux -- -k 0
+      run: cmake --build --preset Release-linux -- -k
   # -------------------------------------------------------------------------
   # Linux and Windows builds run in parallel (both only need prepare)
   # -------------------------------------------------------------------------
