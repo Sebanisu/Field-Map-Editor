@@ -80,6 +80,43 @@ jobs:
           echo "changelog_version=$CHANGELOG_VERSION" >> $GITHUB_OUTPUT
 
   # -------------------------------------------------------------------------
+  # Linux Clang build experiment (currently disabled)
+  # -------------------------------------------------------------------------
+  linux-clang:
+    runs-on: ubuntu-24.04
+    needs: prepare
+    continue-on-error: true   # experimental: failure won't fail the run
+    timeout-minutes: 120
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+        fetch-depth: 0
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
+          libxinerama-dev libxcursor-dev libtbb-dev mono-complete \
+          g++-14 clang-19 clang-tools-19
+
+    - run: ./vcpkg/bootstrap-vcpkg.sh
+
+    - uses: actions/cache/restore@v4   # read only
+      with:
+        path: ~/.cache/vcpkg/archives
+        key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+        restore-keys: vcpkg-${{ runner.os }}-
+
+    - name: Configure
+      run: >
+        cmake --preset Release-linux
+        -DCMAKE_C_COMPILER=clang-19
+        -DCMAKE_CXX_COMPILER=clang++-19
+
+    - name: Build (keep going after errors)
+      run: cmake --build --preset Release-linux -- -k 0
+  # -------------------------------------------------------------------------
   # Linux and Windows builds run in parallel (both only need prepare)
   # -------------------------------------------------------------------------
   linux-build:
