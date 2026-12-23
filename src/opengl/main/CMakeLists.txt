@@ -138,23 +138,14 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
   target_compile_options(
     ${PROJECT_NAME}_MAIN
-    PUBLIC "-stdlib=libc++"
-    # PUBLIC "-march=native"
-    PUBLIC "-fexperimental-library" # new in clang15 for things like std::ranges
-                                    # and std::format
-    # PUBLIC "-fno-char8_t"
+    PUBLIC "-stdlib=libstdc++"
   )
   target_link_options(
     ${PROJECT_NAME}_MAIN
     PUBLIC
-    "-stdlib=libc++"
-    # PUBLIC "-fuse-ld=lld"
+    "-stdlib=libstdc++"
     PUBLIC
-    "-fexperimental-library" # new in clang15 for things like std::ranges and
-                             # std::format
-    # PUBLIC "-Wl" -lstdc++
-    PUBLIC
-    "-v") # ,--gdb-index
+    "-v")
 endif()
 enable_sanitizers(${PROJECT_NAME}_MAIN)
 set_target_paths(${PROJECT_NAME}_MAIN)

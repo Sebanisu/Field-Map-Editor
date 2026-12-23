@@ -106,13 +106,13 @@ jobs:
     - name: Check Clang standard library
       run: |
         clang++-19 -v -E -x c++ /dev/null
-        printf '#include <cstddef>\n#include <concepts>\n' | \
+        printf '#include <cstddef>\n#include <concepts>\n#include <stacktrace>\n' | \
           clang++-19 -std=c++20 -x c++ -fsyntax-only -
 
     - name: Verify Clang libc++
       run: |
         clang++-19 -v -E -x c++ -stdlib=libc++ /dev/null
-        printf '#include <cstddef>\n#include <concepts>\n' | \
+        printf '#include <cstddef>\n#include <concepts>\n#include <stacktrace>\n' | \
           clang++-19 -std=c++23 -stdlib=libc++ -fexperimental-library \
           -x c++ -fsyntax-only -
 

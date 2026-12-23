@@ -71,21 +71,14 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
   target_compile_options(
     glengine
-    PUBLIC "-stdlib=libc++"
-    # PUBLIC "-march=native"
-    PUBLIC "-fexperimental-library" # new in clang15 for things like std::ranges
-                                    # and std::format
+    PUBLIC "-stdlib=libstdc++"
   )
   target_link_options(
     glengine
     PUBLIC
-    "-stdlib=libc++"
-    # PUBLIC "-fuse-ld=lld" PUBLIC "-Wl"
+    "-stdlib=libstdc++"
     PUBLIC
-    "-fexperimental-library" # new in clang15 for things like std::ranges and
-                             # std::format
-    PUBLIC
-    "-v") # ,--gdb-index
+    "-v")
 endif()
 
 if(supported)
