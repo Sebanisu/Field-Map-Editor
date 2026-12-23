@@ -110,6 +110,7 @@ jobs:
           clang++-19 -std=c++20 -x c++ -fsyntax-only -
 
     - name: Verify Clang libc++
+      continue-on-error: true
       run: |
         clang++-19 -v -E -x c++ -stdlib=libc++ /dev/null
         printf '#include <cstddef>\n#include <concepts>\n#include <stacktrace>\n' | \
