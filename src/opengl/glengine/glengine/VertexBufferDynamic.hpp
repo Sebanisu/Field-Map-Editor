@@ -8,6 +8,7 @@
 #include "Renderer.hpp"
 #include "UniqueValue.hpp"
 #include "Vertex.hpp"
+#include <algorithm>
 #include <glengine/ScopeGuard.hpp>
 namespace glengine
 {
@@ -15,7 +16,7 @@ class VertexBufferDynamic
 {
    private:
      Glid        m_renderer_id = {};
-     std::size_t m_max_size{};
+     std::size_t m_max_vertices{};
 
    public:
      // A quad is made of 2 triangles, each needing 3 indices → 2 × 3 = 6
@@ -41,18 +42,34 @@ class VertexBufferDynamic
      [[nodiscard]] glengine::IndexBufferDynamicSize
        update(const T &vertices) const
      {
-          assert(std::ranges::size(vertices) <= m_max_size);
-          bind();
-          GlCall{}(
-            glBufferSubData,
-            GL_ARRAY_BUFFER,
-            0,
-            static_cast<std::ptrdiff_t>(
-              std::ranges::size(vertices)
-              * sizeof(std::ranges::range_value_t<T>)),
-            std::ranges::data(vertices));
-          return glengine::IndexBufferDynamicSize(
-            (std::ranges::size(vertices) / VerticesPerQuad * IndicesPerQuad));
+          template<std::ranges::contiguous_range T>
+          [[nodiscard]] glengine::IndexBufferDynamicSize update(
+            const T &vertices) const
+          {
+               const auto vertex_count = std::min(
+                 static_cast<std::size_t>(std::ranges::size(vertices)),
+                 m_max_vertices);
+
+               // Only upload complete quads.
+               const auto valid_vertex_count
+                 = vertex_count - (vertex_count % VerticesPerQuad);
+
+               if (valid_vertex_count > 0)
+               {
+                    bind();
+                    GlCall{}(
+                      glBufferSubData,
+                      GL_ARRAY_BUFFER,
+                      0,
+                      static_cast<std::ptrdiff_t>(
+                        valid_vertex_count
+                        * sizeof(std::ranges::range_value_t<T>)),
+                      std::ranges::data(vertices));
+               }
+
+               return glengine::IndexBufferDynamicSize(
+                 (valid_vertex_count / VerticesPerQuad) * IndicesPerQuad);
+          }
      }
 };
 static_assert(Bindable<VertexBufferDynamic>);
