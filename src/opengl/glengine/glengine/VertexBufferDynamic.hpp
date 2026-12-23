@@ -42,34 +42,28 @@ class VertexBufferDynamic
      [[nodiscard]] glengine::IndexBufferDynamicSize
        update(const T &vertices) const
      {
-          template<std::ranges::contiguous_range T>
-          [[nodiscard]] glengine::IndexBufferDynamicSize update(
-            const T &vertices) const
+          const auto vertex_count = std::min(
+            static_cast<std::size_t>(std::ranges::size(vertices)),
+            m_max_vertices);
+
+          // Only upload complete quads.
+          const auto valid_vertex_count
+            = vertex_count - (vertex_count % VerticesPerQuad);
+
+          if (valid_vertex_count > 0)
           {
-               const auto vertex_count = std::min(
-                 static_cast<std::size_t>(std::ranges::size(vertices)),
-                 m_max_vertices);
-
-               // Only upload complete quads.
-               const auto valid_vertex_count
-                 = vertex_count - (vertex_count % VerticesPerQuad);
-
-               if (valid_vertex_count > 0)
-               {
-                    bind();
-                    GlCall{}(
-                      glBufferSubData,
-                      GL_ARRAY_BUFFER,
-                      0,
-                      static_cast<std::ptrdiff_t>(
-                        valid_vertex_count
-                        * sizeof(std::ranges::range_value_t<T>)),
-                      std::ranges::data(vertices));
-               }
-
-               return glengine::IndexBufferDynamicSize(
-                 (valid_vertex_count / VerticesPerQuad) * IndicesPerQuad);
+               bind();
+               GlCall{}(
+                 glBufferSubData,
+                 GL_ARRAY_BUFFER,
+                 0,
+                 static_cast<std::ptrdiff_t>(
+                   valid_vertex_count * sizeof(std::ranges::range_value_t<T>)),
+                 std::ranges::data(vertices));
           }
+
+          return glengine::IndexBufferDynamicSize(
+            (valid_vertex_count / VerticesPerQuad) * IndicesPerQuad);
      }
 };
 static_assert(Bindable<VertexBufferDynamic>);
