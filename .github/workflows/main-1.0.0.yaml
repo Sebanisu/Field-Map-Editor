@@ -97,12 +97,21 @@ jobs:
     - name: Install dependencies
       run: |
         apt-get update
-        apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
+        apt-get install -y \
+          cmake \
+          ninja-build \
+          curl zip unzip tar \
+          libxmu-dev libxi-dev libgl-dev libxrandr-dev \
           libxinerama-dev libxcursor-dev libtbb-dev mono-complete \
           clang-19 clang-tools-19 \
           libc++-19-dev libc++abi-19-dev
 
-    - run: ./vcpkg/bootstrap-vcpkg.sh
+    
+    - name: Bootstrap vcpkg
+      run: ./vcpkg/bootstrap-vcpkg.sh
+
+    - name: Integrate vcpkg
+      run: ./vcpkg/vcpkg integrate install
 
     - name: Check Clang standard library
       run: |
