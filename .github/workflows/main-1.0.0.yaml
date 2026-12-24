@@ -170,7 +170,7 @@ jobs:
       run: |
         apt-get update
         apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
-          libxinerama-dev libxcursor-dev libtbb-dev mono-complete curl zip unzip tar cmake
+          libxinerama-dev libxcursor-dev libtbb-dev mono-complete curl zip unzip tar cmake libfuse2t64
 
         # Verify GCC 16 from the container image
         gcc --version
@@ -276,6 +276,9 @@ jobs:
           wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-appimage/releases/download/continuous/$LINUXDEPLOY_PLUGIN
           chmod +x "$LINUXDEPLOY_PLUGIN"
         fi
+
+        # Run AppImages without requiring FUSE in the container
+        export APPIMAGE_EXTRACT_AND_RUN=1
 
         # Build AppImage
         ./$LINUXDEPLOY \
