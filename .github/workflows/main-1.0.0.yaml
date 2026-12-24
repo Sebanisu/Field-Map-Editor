@@ -195,6 +195,7 @@ jobs:
       run: cmake --build --preset "${{ env._RELEASE_CONFIGURATION_PRESET }}" --target test
 
     - name: Build AppImage
+      shell: bash
       run: |
         set -euo pipefail
 
