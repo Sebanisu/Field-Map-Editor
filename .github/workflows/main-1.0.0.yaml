@@ -145,8 +145,8 @@ jobs:
       _RELEASE_VERSION: ${{ needs.prepare.outputs.release_version }}
     timeout-minutes: 1440
     steps:
-    - name: Check Ubuntu Version
-      run: lsb_release -a
+    - name: Check Container OS
+      run: cat /etc/os-release
     - name: Set Git Config
       run: |
         git config --global core.autocrlf false
