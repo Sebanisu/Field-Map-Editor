@@ -172,7 +172,7 @@ jobs:
     - name: Check Disk Space
       run: df -h
     - name: Bootstrap vcpkg
-      run: ${{ github.workspace }}/vcpkg/bootstrap-vcpkg.sh
+      run: ./vcpkg/bootstrap-vcpkg.sh
 
     - name: Cache vcpkg binaries
       uses: actions/cache@v4
@@ -183,7 +183,7 @@ jobs:
           vcpkg-${{ runner.os }}-
 
     - name: Integrate vcpkg
-      run: ${{ github.workspace }}/vcpkg/vcpkg integrate install
+      run: ./vcpkg/vcpkg integrate install
 
     - name: Configure CMake
       run: cmake --preset "${{ env._RELEASE_CONFIGURATION_PRESET }}"
