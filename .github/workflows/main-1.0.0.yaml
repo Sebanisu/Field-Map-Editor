@@ -160,10 +160,9 @@ jobs:
     - name: Install Dependencies
       run: |
         apt-get update
-        add-apt-repository universe -y
-        apt-get update
-        apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev libxinerama-dev libxcursor-dev \
-        libtbb-dev mono-complete
+        apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
+          libxinerama-dev libxcursor-dev libtbb-dev mono-complete
+
         # GCC 16
         update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-16 100
         update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-16 100
