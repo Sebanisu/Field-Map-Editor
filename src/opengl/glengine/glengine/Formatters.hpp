@@ -3,6 +3,7 @@
 #include <fmt/format.h>
 #include <spdlog/spdlog.h>
 #include <stacktrace>
+#include <ranges>
 
 template<>
 struct fmt::formatter<std::stacktrace>

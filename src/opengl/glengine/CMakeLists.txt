@@ -38,7 +38,7 @@ add_library(
   glengine/VertexBuffer.cpp
   glengine/VertexBufferDynamic.cpp)
 
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_link_libraries(glengine PUBLIC stdc++exp)
 endif()
 target_compile_features(

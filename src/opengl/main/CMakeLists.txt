@@ -129,7 +129,7 @@ if(MSVC)
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
   target_compile_options(
     ${PROJECT_NAME}_MAIN PUBLIC "-fconcepts-diagnostics-depth=2"
-  )# PUBLIC "-fno-char8_t"
+  )
   find_package(TBB CONFIG REQUIRED)
 
   target_link_libraries(${PROJECT_NAME}_MAIN
@@ -140,12 +140,19 @@ elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
     ${PROJECT_NAME}_MAIN
     PUBLIC "-stdlib=libstdc++"
   )
+
   target_link_options(
     ${PROJECT_NAME}_MAIN
     PUBLIC
     "-stdlib=libstdc++"
     PUBLIC
     "-v")
+    
+  find_package(TBB CONFIG REQUIRED)
+
+  target_link_libraries(${PROJECT_NAME}_MAIN
+        PRIVATE TBB::tbb
+  )
 endif()
 enable_sanitizers(${PROJECT_NAME}_MAIN)
 set_target_paths(${PROJECT_NAME}_MAIN)
