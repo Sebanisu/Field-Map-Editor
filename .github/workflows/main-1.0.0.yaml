@@ -225,12 +225,15 @@ jobs:
         # Copy executable
         cp "$BUILD_DIR/$EXECUTABLE" "$APPDIR/usr/bin/"
 
-        # Copy resources
+        # Copy resources staged beside the executable by CMake
         for dir in "${RESOURCE_DIRS[@]}"; do
-          if [ -d "$dir" ]; then
-            cp -r "$dir" "$APPDIR/usr/bin/"
+          src="$BUILD_DIR/$dir"
+
+          if [ -d "$src" ]; then
+            cp -r "$src" "$APPDIR/usr/bin/"
           else
-            echo "Warning: resource directory '$dir' not found"
+            echo "Error: required resource directory '$src' not found"
+            exit 1
           fi
         done
 
