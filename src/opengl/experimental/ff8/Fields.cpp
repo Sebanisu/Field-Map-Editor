@@ -137,7 +137,10 @@ bool Fields::on_field_change() const
 
 bool Fields::on_im_gui_update() const
 {
-     return on_archive_change() | on_field_change();
+     const bool archive_changed = on_archive_change();
+     const bool field_changed   = on_field_change();
+
+     return archive_changed || field_changed;
 }
 
 open_viii::archive::FIFLFS<false> Fields::load_field() const

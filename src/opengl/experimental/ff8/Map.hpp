@@ -767,8 +767,7 @@ class Map
                }
                return 0;
           }();
-          const auto &texture
-            = [&, texture_index = texture_index]() -> decltype(auto)
+          const auto &texture = [&]() -> decltype(auto)
           {
                if (std::ranges::empty(m_swizzle_path))
                {

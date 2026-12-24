@@ -92,7 +92,7 @@ class MapDims
                }
                min.x = x(*i_min_x);
                max.x = static_cast<float>(
-                 [&, i_max_x = i_max_x]()
+                 [&]()
                  {
                       if constexpr (typename TileFunctions::UseTexturePage{})
                       {

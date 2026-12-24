@@ -105,7 +105,7 @@ std::future<void> save_image_pbo(
      // Return deferred CPU-side save
      return std::async(
        std::launch::deferred,
-       [pbo_id, buffer_size, w, h, channels, path = std::move(in_path),
+       [pbo_id, buffer_size, w, h, path = std::move(in_path),
         fbo = std::move(in_fbo), color_ids = std::move(in_color_ids)]()
        {
             // Ensure directory exists

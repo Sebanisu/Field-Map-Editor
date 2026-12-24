@@ -6,6 +6,7 @@
 #define FIELD_MAP_EDITOR_RANGECONSUMER_HPP
 #include <cstddef>
 #include <future>
+#include <glengine/Formatters.hpp>
 #include <iterator>
 #include <ranges>
 #include <spdlog/spdlog.h>

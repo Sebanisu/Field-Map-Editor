@@ -25,7 +25,7 @@ class Ff8Menu
      {
           m_menu.push_back(
             std::move(name),
-            [this]() -> glengine::MenuItem
+            []() -> glengine::MenuItem
             {
                  return glengine::MenuItem(
                    std::in_place_type_t<T>{}, GetFields());

@@ -124,15 +124,15 @@ template<is_tile tileT>
 
 
 // Explicit instantiation for Tiles
-template [[nodiscard]] bool fme::create_tile_button(
+template bool fme::create_tile_button(
   std::weak_ptr<const fme::map_sprite>,
   const Tile1 &,
   const tile_button_options &);
-template [[nodiscard]] bool fme::create_tile_button(
+template bool fme::create_tile_button(
   std::weak_ptr<const fme::map_sprite>,
   const Tile2 &,
   const tile_button_options &);
-template [[nodiscard]] bool fme::create_tile_button(
+template bool fme::create_tile_button(
   std::weak_ptr<const fme::map_sprite>,
   const Tile3 &,
   const tile_button_options &);
