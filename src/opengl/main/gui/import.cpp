@@ -179,9 +179,7 @@ open_viii::graphics::background::Map::variant_tile &
      const float button_size  = ImGui::GetFrameHeight();
      const float button_count = 2.0f;
      const auto  end_action   = glengine::ScopeGuard(
-       [&,
-        current_tile_id = selections->get<ConfigKey::ImportSelectedTile>(),
-        this]()
+       [&, current_tile_id = selections->get<ConfigKey::ImportSelectedTile>()]()
        {
             changed = current_tile_id
                       != selections->get<ConfigKey::ImportSelectedTile>();

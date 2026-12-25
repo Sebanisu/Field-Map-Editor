@@ -399,7 +399,7 @@ struct fmt::formatter<open_viii::graphics::background::normalized_source_tile>
             fme::gui_labels::animation_state,
             tile.m_animation_state,
             fme::gui_labels::draw,
-            tile.m_tex_id_buffer.draw);
+            tile.m_tex_id_buffer.draw());
      }
 };
 

@@ -85,7 +85,7 @@ if(MSVC)
     PUBLIC "/MP"
   )
   # target_link_options(${PROJECT_NAME}_EXPERIMENTAL PRIVATE "/PROFILE")
-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   find_package(TBB CONFIG REQUIRED)
 
     target_link_libraries(${PROJECT_NAME}_EXPERIMENTAL

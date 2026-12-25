@@ -80,10 +80,73 @@ jobs:
           echo "changelog_version=$CHANGELOG_VERSION" >> $GITHUB_OUTPUT
 
   # -------------------------------------------------------------------------
+  # Linux Clang build experiment (currently disabled)
+  # -------------------------------------------------------------------------
+  linux-clang:
+    runs-on: ubuntu-latest
+    container: gcc:16
+    needs: prepare
+    continue-on-error: true   # experimental: failure won't fail the run
+    timeout-minutes: 120
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+        fetch-depth: 0
+
+    - name: Install dependencies
+      run: |
+        apt-get update
+        apt-get install -y \
+          cmake \
+          ninja-build \
+          curl zip unzip tar \
+          libxmu-dev libxi-dev libgl-dev libxrandr-dev \
+          libxinerama-dev libxcursor-dev libtbb-dev mono-complete \
+          clang-19 clang-tools-19 \
+          libc++-19-dev libc++abi-19-dev
+
+    
+    - name: Bootstrap vcpkg
+      run: ./vcpkg/bootstrap-vcpkg.sh
+
+    - name: Integrate vcpkg
+      run: ./vcpkg/vcpkg integrate install
+
+    - name: Check Clang standard library
+      run: |
+        clang++-19 -v -E -x c++ /dev/null
+        printf '#include <cstddef>\n#include <concepts>\n#include <stacktrace>\n' | \
+          clang++-19 -std=c++20 -x c++ -fsyntax-only -
+
+    - name: Verify Clang libc++
+      continue-on-error: true
+      run: |
+        clang++-19 -v -E -x c++ -stdlib=libc++ /dev/null
+        printf '#include <cstddef>\n#include <concepts>\n#include <stacktrace>\n' | \
+          clang++-19 -std=c++23 -stdlib=libc++ -fexperimental-library \
+          -x c++ -fsyntax-only -
+
+    - uses: actions/cache/restore@v4   # read only
+      with:
+        path: ~/.cache/vcpkg/archives
+        key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+        restore-keys: vcpkg-${{ runner.os }}-
+
+    - name: Configure
+      run: >
+        cmake --preset Release-linux
+        -DCMAKE_C_COMPILER=clang-19
+        -DCMAKE_CXX_COMPILER=clang++-19
+
+    - name: Build (keep going after errors)
+      run: cmake --build --preset Release-linux -- -k VERBOSE=1
+  # -------------------------------------------------------------------------
   # Linux and Windows builds run in parallel (both only need prepare)
   # -------------------------------------------------------------------------
   linux-build:
     runs-on: ubuntu-latest
+    container: gcc:16
     needs: prepare
     env:
       _RELEASE_CONFIGURATION_PRESET: Release-linux
@@ -91,8 +154,8 @@ jobs:
       _RELEASE_VERSION: ${{ needs.prepare.outputs.release_version }}
     timeout-minutes: 1440
     steps:
-    - name: Check Ubuntu Version
-      run: lsb_release -a
+    - name: Check Container OS
+      run: cat /etc/os-release
     - name: Set Git Config
       run: |
         git config --global core.autocrlf false
@@ -105,23 +168,20 @@ jobs:
         fetch-depth: 0
     - name: Install Dependencies
       run: |
-        sudo apt-get update
-        sudo add-apt-repository universe -y
-        sudo apt-get update
-        sudo apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev libxinerama-dev libxcursor-dev gcc-14 g++-14 \
-        libtbb-dev mono-complete
-        # GCC 14
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 100
-        # GCC 13
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 50
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 50
+        apt-get update
+        apt-get install -y ninja-build libxmu-dev libxi-dev libgl-dev libxrandr-dev \
+          libxinerama-dev libxcursor-dev libtbb-dev mono-complete curl zip unzip tar cmake libfuse2t64
+
+        # Verify GCC 16 from the container image
+        gcc --version
         g++ --version
+        command -v gcc
+        command -v g++
 
     - name: Check Disk Space
       run: df -h
     - name: Bootstrap vcpkg
-      run: ${{ github.workspace }}/vcpkg/bootstrap-vcpkg.sh
+      run: ./vcpkg/bootstrap-vcpkg.sh
 
     - name: Cache vcpkg binaries
       uses: actions/cache@v4
@@ -132,7 +192,7 @@ jobs:
           vcpkg-${{ runner.os }}-
 
     - name: Integrate vcpkg
-      run: ${{ github.workspace }}/vcpkg/vcpkg integrate install
+      run: ./vcpkg/vcpkg integrate install
 
     - name: Configure CMake
       run: cmake --preset "${{ env._RELEASE_CONFIGURATION_PRESET }}"
@@ -144,6 +204,7 @@ jobs:
       run: cmake --build --preset "${{ env._RELEASE_CONFIGURATION_PRESET }}" --target test
 
     - name: Build AppImage
+      shell: bash
       run: |
         set -euo pipefail
 
@@ -164,12 +225,15 @@ jobs:
         # Copy executable
         cp "$BUILD_DIR/$EXECUTABLE" "$APPDIR/usr/bin/"
 
-        # Copy resources
+        # Copy resources staged beside the executable by CMake
         for dir in "${RESOURCE_DIRS[@]}"; do
-          if [ -d "$dir" ]; then
-            cp -r "$dir" "$APPDIR/usr/bin/"
+          src="$BUILD_DIR/$dir"
+
+          if [ -d "$src" ]; then
+            cp -r "$src" "$APPDIR/usr/bin/"
           else
-            echo "Warning: resource directory '$dir' not found"
+            echo "Error: required resource directory '$src' not found"
+            exit 1
           fi
         done
 
@@ -212,6 +276,9 @@ jobs:
           wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-appimage/releases/download/continuous/$LINUXDEPLOY_PLUGIN
           chmod +x "$LINUXDEPLOY_PLUGIN"
         fi
+
+        # Run AppImages without requiring FUSE in the container
+        export APPIMAGE_EXTRACT_AND_RUN=1
 
         # Build AppImage
         ./$LINUXDEPLOY \

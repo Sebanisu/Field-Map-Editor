@@ -29,7 +29,7 @@ VertexBufferDynamic::VertexBufferDynamic(size_t count)
                         GlCall{}(glDeleteBuffers, 1, &id);
                         VertexBufferDynamic::unbind();
                    } }
-  , m_max_size(count * 4U)
+  , m_max_vertices(count * VerticesPerQuad)
 {
 }
 }// namespace glengine

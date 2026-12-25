@@ -1985,7 +1985,7 @@ struct Selections
      }
 
 
-     const auto get_id(ConfigKey key)
+     auto get_id(ConfigKey key)
      {
           assert(
             static_cast<std::size_t>(key)

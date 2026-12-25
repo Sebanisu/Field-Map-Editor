@@ -38,7 +38,7 @@ add_library(
   glengine/VertexBuffer.cpp
   glengine/VertexBufferDynamic.cpp)
 
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   target_link_libraries(glengine PUBLIC stdc++exp)
 endif()
 target_compile_features(
@@ -71,26 +71,19 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
   target_compile_options(
     glengine
-    PUBLIC "-stdlib=libc++"
-    # PUBLIC "-march=native"
-    PUBLIC "-fexperimental-library" # new in clang15 for things like std::ranges
-                                    # and std::format
+    PUBLIC "-stdlib=libstdc++"
   )
   target_link_options(
     glengine
     PUBLIC
-    "-stdlib=libc++"
-    # PUBLIC "-fuse-ld=lld" PUBLIC "-Wl"
+    "-stdlib=libstdc++"
     PUBLIC
-    "-fexperimental-library" # new in clang15 for things like std::ranges and
-                             # std::format
-    PUBLIC
-    "-v") # ,--gdb-index
+    "-v")
 endif()
 
-if(supported)
+if(supported AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
   message(STATUS "IPO / LTO enabled")
   set_target_properties(glengine PROPERTIES INTERPROCEDURAL_OPTIMIZATION TRUE)
 else()
-  message(STATUS "IPO / LTO not supported: <${error}>")
+  message(STATUS "IPO / LTO disabled for this compiler")
 endif()

@@ -785,18 +785,6 @@ std::future<std::future<void>> map_sprite::load_swizzle_as_one_image_textures(
            std::move(selections), *this, palette) }) };
 }
 
-enum struct texture_page_width : std::uint16_t
-{
-     bit_4  = 256U,
-     bit_8  = bit_4 >> 1U,
-     bit_16 = bit_4 >> 2U,
-};
-static constexpr std::underlying_type_t<texture_page_width>
-  operator+(texture_page_width input) noexcept
-{
-     return static_cast<std::underlying_type_t<texture_page_width>>(input);
-}
-
 void map_sprite::compact_rows()
 {
      ff_8::compact_rows(m_map_group.maps.copy_working(
